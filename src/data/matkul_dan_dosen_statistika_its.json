@@ -1,0 +1,1686 @@
+{
+  "s1-stat": {
+    "semester_1": [
+      {
+        "nama_matkul": "Kalkulus I",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Fisika Mekanika",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Biologi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pemrograman Komputer",
+        "dosen_pengajar": [
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Hasri Wiji Aqsari, M.Stat.",
+          "Naufal Luthfan Tasbihi, M.Stat.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Matriks",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Naufal Luthfan Tasbihi, M.Stat.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Hasri Wiji Aqsari, M.Stat.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Adatul Mukarromah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Metode Statistika",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Ir. Setiawan, M.S.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Veniola Forestryani, S.Si., M.Stat."
+        ]
+      }
+    ],
+    "semester_2": [
+      {
+        "nama_matkul": "Kalkulus II",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Numerik",
+        "dosen_pengajar": [
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Dea Saraswati Pramaningrum, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Basis Data",
+        "dosen_pengajar": [
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Erma Oktania Permatasari, S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Komputasi Statistika",
+        "dosen_pengajar": [
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Diaz Fitra Aksioma S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Teori Peluang",
+        "dosen_pengajar": [
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Dr. Ir. Setiawan, M.S.",
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Diaz Fitra Aksioma S.Si., M.Si."
+        ]
+      }
+    ],
+    "semester_3": [
+      {
+        "nama_matkul": "Analisis Regresi",
+        "dosen_pengajar": [
+          "Dr. Ir. Setiawan, M.S.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si.",
+          "Dr. Dra. Ismaini Zain, M.Si"
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Ofisial",
+        "dosen_pengajar": [
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Erma Oktania Permatasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Teknik Sampling dan Survei",
+        "dosen_pengajar": [
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Matematika",
+        "dosen_pengajar": [
+          "Dr. Ir. Setiawan, M.S.",
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Matematika Lanjut",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Naufal Luthfan Tasbihi, M.Stat.",
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Hasri Wiji Aqsari, M.Stat.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Erma Oktania Permatasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Desain Eksperimen",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D."
+        ]
+      }
+    ],
+    "semester_4": [
+      {
+        "nama_matkul": "Proses Stokastik",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Pengontrolan Kualitas",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Ekonometrika",
+        "dosen_pengajar": [
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Dr. Ir. Setiawan, M.S.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Non Parametrik",
+        "dosen_pengajar": [
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Erma Oktania Permatasari, S.Si., M.Si.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D"
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Analisis Survival",
+        "dosen_pengajar": [
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Multivariat Terapan",
+        "dosen_pengajar": [
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Data Kategorik",
+        "dosen_pengajar": [
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Diaz Fitra Aksioma S.Si., M.Si."
+        ]
+      }
+    ],
+    "semester_5": [
+      {
+        "nama_matkul": "Teknik Simulasi",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Data Mining dan Visualisasi",
+        "dosen_pengajar": [
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Data Statistik",
+        "dosen_pengajar": [
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Inovasi Bisnis Statistik",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Dr. Dra. Kartika Fithriasari, M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Analisis Deret Waktu",
+        "dosen_pengajar": [
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Statistical Machine Learning",
+        "dosen_pengajar": [
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Dr. Dra. Kartika Fithriasari, M.Si."
+        ]
+      }
+    ],
+    "semester_6": [
+      {
+        "nama_matkul": "Pancasila",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Bahasa Inggris",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Kewirausahaan Berbasis Teknologi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Bahasa Indonesia",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan Pengayaan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan I",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan II",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan III",
+        "dosen_pengajar": []
+      }
+    ],
+    "semester_7": [
+      {
+        "nama_matkul": "Agama",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Kewarganegaraan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Metodologi Penelitian",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Dr. Dra. Ismaini Zain, M.Si"
+        ]
+      },
+      {
+        "nama_matkul": "Kerja Praktik",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Aplikasi Teknologi dan Transformasi Digital",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan IV",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan V",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan VI",
+        "dosen_pengajar": []
+      }
+    ],
+    "semester_8": [
+      {
+        "nama_matkul": "Tugas Akhir",
+        "dosen_pengajar": []
+      }
+    ],
+    "agama_pilih_satu": [
+      {
+        "nama_matkul": "Agama Islam",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Kristen",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Katolik",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Hindu",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Buddha",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Khonghucu",
+        "dosen_pengajar": []
+      }
+    ],
+    "mata_kuliah_pilihan": [
+      {
+        "nama_matkul": "Sistem Informasi Manajemen",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Struktur Data dan Algoritma",
+        "dosen_pengajar": [
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Bayesian Komputasional",
+        "dosen_pengajar": [
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Keputusan Bisnis",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc"
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Reliabilitas",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T."
+        ]
+      },
+      {
+        "nama_matkul": "Manajemen Operasi",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Novri Suhermi, S.Si., M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Manajemen Kualitas",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T."
+        ]
+      },
+      {
+        "nama_matkul": "Perancangan Kualitas",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Riset Operasi",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Dr. Wibawati, S.Si.,M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Matematika Keuangan",
+        "dosen_pengajar": [
+          "Dea Saraswati Pramaningrum, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Akuntansi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Finansial",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Aktuaria",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Risiko dan Optimasi Portofolio",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Hasri Wiji Aqsari, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Analitika Bisnis",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pengantar Teori Ekonomi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Ekonometrika Deret Waktu",
+        "dosen_pengajar": [
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Dr. Ir. Setiawan, M.S."
+        ]
+      },
+      {
+        "nama_matkul": "Regresi Non Parametrik",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Riset Sosial",
+        "dosen_pengajar": [
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc"
+        ]
+      },
+      {
+        "nama_matkul": "Studi Kependudukan",
+        "dosen_pengajar": [
+          "Dr. Dra. Ismaini Zain, M.Si",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Riset Pemasaran",
+        "dosen_pengajar": [
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Statistika Klimatologi",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Naufal Luthfan Tasbihi, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Statistika Spasial",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Biostatistika dan Epidemiologi",
+        "dosen_pengajar": [
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Introduction to Clinical Trials",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pengantar Statistika Bioinformatik",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Pemodelan Persamaan Struktural",
+        "dosen_pengajar": [
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Meta Analisis",
+        "dosen_pengajar": [
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Magang",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Topik Khusus Statistika Teori",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Topik Khusus Statistika Pemodelan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Topik Khusus Statistika Terapan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Topik Khusus Statistika Sains Data",
+        "dosen_pengajar": []
+      }
+    ]
+  },
+  "s1-sada": {
+    "semester_1": [
+      {
+        "nama_matkul": "Biologi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Kalkulus I",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Aljabar Linear",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Prof.Dr. Drs. Purhadi, M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Fisika Mekanika",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Statistika Dasar",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Dr. Dra. Ismaini Zain, M.Si"
+        ]
+      },
+      {
+        "nama_matkul": "Dasar Pemrograman",
+        "dosen_pengajar": [
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Naufal Luthfan Tasbihi, M.Stat.",
+          "Dr. Dra. Kartika Fithriasari, M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Sains Data",
+        "dosen_pengajar": [
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+        ]
+      }
+    ],
+    "semester_2": [
+      {
+        "nama_matkul": "Kalkulus II",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Teori Statistika I",
+        "dosen_pengajar": [
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Dr. Wibawati, S.Si.,M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Numerik",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "Adatul Mukarromah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Manajemen Basis Data",
+        "dosen_pengajar": [
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Veniola Forestryani, S.Si., M.Stat.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Pemrograman Open Source",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Adatul Mukarromah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Visualisasi Data Eksploratori",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc."
+        ]
+      }
+    ],
+    "semester_3": [
+      {
+        "nama_matkul": "Matematika Diskrit",
+        "dosen_pengajar": [
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Dea Saraswati Pramaningrum, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Teori Statistika II",
+        "dosen_pengajar": [
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Data Warehouse",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Teknik Sampling dan Data Wrangling",
+        "dosen_pengajar": [
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat.",
+          "Hasri Wiji Aqsari, M.Stat.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc"
+        ]
+      },
+      {
+        "nama_matkul": "Pengantar Struktur Data dan Algoritma",
+        "dosen_pengajar": [
+          "Adatul Mukarromah, S.Si., M.Si.",
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pemodelan Statistika",
+        "dosen_pengajar": [
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si."
+        ]
+      }
+    ],
+    "semester_4": [
+      {
+        "nama_matkul": "Data Privacy and Security",
+        "dosen_pengajar": [
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Komputasi Sains Data",
+        "dosen_pengajar": [
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Pemodelan Stokastik",
+        "dosen_pengajar": [
+          "Diaz Fitra Aksioma S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Data Multivariat",
+        "dosen_pengajar": [
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Data Mining",
+        "dosen_pengajar": [
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Desain dan Analisis Simulasi",
+        "dosen_pengajar": [
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Adatul Mukarromah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Optimasi",
+        "dosen_pengajar": [
+          "Dr. Wibawati, S.Si.,M.Si.",
+          "Dr. Irhamah, S.Si., M.Si."
+        ]
+      }
+    ],
+    "semester_5": [
+      {
+        "nama_matkul": "Pengolahan Citra dan Suara",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Muhammad Syukron, S.Si., M.AI.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Unsupervised Machine Learning",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Optimasi Metaheuristik",
+        "dosen_pengajar": [
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Supervised Machine Learning",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Novri Suhermi, S.Si., M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Big Data",
+        "dosen_pengajar": [
+          "Dr. Muhammad Ahsan, S.Si.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Text Mining",
+        "dosen_pengajar": [
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Rahmatin Nur Amalia, S.Stat., M.Si."
+        ]
+      }
+    ],
+    "semester_6": [
+      {
+        "nama_matkul": "Pancasila",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Bahasa Inggris",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Teknopreneur",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Bahasa Indonesia",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Proyek Sains Data",
+        "dosen_pengajar": [
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Analitika Bisnis",
+        "dosen_pengajar": [
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Adatul Mukarromah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pengayaan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan I",
+        "dosen_pengajar": []
+      }
+    ],
+    "semester_7": [
+      {
+        "nama_matkul": "Agama",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Kewarganegaraan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Metodologi Penelitian Ilmiah",
+        "dosen_pengajar": [
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Kerja Praktik",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Aplikasi Teknologi dan Transformasi Digital",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan II",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan III",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Mata Kuliah Pilihan IV",
+        "dosen_pengajar": []
+      }
+    ],
+    "semester_8": [
+      {
+        "nama_matkul": "Tugas Akhir",
+        "dosen_pengajar": []
+      }
+    ],
+    "agama_pilih_satu": [
+      {
+        "nama_matkul": "Agama Islam",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Kristen",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Katolik",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Hindu",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Buddha",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Agama Khonghucu",
+        "dosen_pengajar": []
+      }
+    ],
+    "mata_kuliah_pilihan": [
+      {
+        "nama_matkul": "Visualisasi Data Spasio-Temporal",
+        "dosen_pengajar": [
+          "Novri Suhermi, S.Si., M.Sc.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+          "Dea Saraswati Pramaningrum, M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Manajemen Risiko Keuangan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pemasaran Digital",
+        "dosen_pengajar": [
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Husna Mir'atin Nuroini, S.Si., M.Stat."
+        ]
+      },
+      {
+        "nama_matkul": "Bisnis Digital",
+        "dosen_pengajar": [
+          "Novri Suhermi, S.Si., M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Topik Khusus",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Magang",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pengantar Komputasi Paralel",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Teknologi Cloud Computing",
+        "dosen_pengajar": [
+          "Muhammad Syukron, S.Si., M.AI."
+        ]
+      },
+      {
+        "nama_matkul": "Komputasi Bayesian",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Peramalan Spasiotemporal",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Teknologi Bioinformatika",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      }
+    ]
+  },
+  "s2-stat": {
+    "reguler": {
+      "semester_1": [
+        {
+          "nama_matkul": "Teori Peluang",
+          "dosen_pengajar": [
+            "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+            "Dr. Achmad Choiruddin, S.Si, M.Sc.",
+            "Prof.Dr. Drs. Purhadi, M.Sc.",
+            "Dr. Wibawati, S.Si.,M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Metode Sampling",
+          "dosen_pengajar": [
+            "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+            "Dr. Dra. Ismaini Zain, M.Si",
+            "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+            "Dr. Dra. Agnes Tuti Rumiati, M.Sc"
+          ]
+        },
+        {
+          "nama_matkul": "Model Linier",
+          "dosen_pengajar": [
+            "Dr. Ir. Setiawan, M.S.",
+            "Prof.Dr. Drs. Purhadi, M.Sc.",
+            "Dr. Muhammad Sjahid Akbar, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Bahasa Inggris",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Mata Kuliah Pilihan Bidang 1",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_2": [
+        {
+          "nama_matkul": "Statistika Inferensia",
+          "dosen_pengajar": [
+            "Prof.Dr. Drs. Purhadi, M.Sc.",
+            "Dr. Wibawati, S.Si.,M.Si.",
+            "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+            "Dr. Achmad Choiruddin, S.Si, M.Sc."
+          ]
+        },
+        {
+          "nama_matkul": "Analisis Multivariat",
+          "dosen_pengajar": [
+            "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+            "Santi Puteri Rahayu, S.Si., M.Si., Ph.D",
+            "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+            "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Komputasi Statistika Intensif",
+          "dosen_pengajar": [
+            "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+            "Dr. Irhamah, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Analisis Data Lanjut",
+          "dosen_pengajar": [
+            "Dr. Dra. Kartika Fithriasari, M.Si.",
+            "Dr. Muhammad Ahsan, S.Si.",
+            "Dr. Irhamah, S.Si., M.Si.",
+            "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si."
+          ]
+        }
+      ],
+      "semester_3": [
+        {
+          "nama_matkul": "Metodologi Penelitian Tesis",
+          "dosen_pengajar": [
+            "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+            "Shofi Andari, S.Stat., M.Si., Ph.D."
+          ]
+        },
+        {
+          "nama_matkul": "Proposal Tesis",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Mata Kuliah Pilihan Bidang 2",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_4": [
+        {
+          "nama_matkul": "Tesis",
+          "dosen_pengajar": []
+        }
+      ]
+    },
+    "riset": {
+      "semester_1": [
+        {
+          "nama_matkul": "Bahasa Inggris",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Metodologi Penelitian Tesis",
+          "dosen_pengajar": [
+            "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+            "Shofi Andari, S.Stat., M.Si., Ph.D."
+          ]
+        },
+        {
+          "nama_matkul": "Proposal Tesis Riset",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Mata Kuliah Pilihan Bidang 2",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_2": [
+        {
+          "nama_matkul": "Tesis I",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Mata Kuliah Pilihan Bidang 2",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_3": [
+        {
+          "nama_matkul": "Tesis II",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi Riset I",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_4": [
+        {
+          "nama_matkul": "Publikasi Riset II",
+          "dosen_pengajar": []
+        }
+      ]
+    },
+    "mata_kuliah_pilihan": [
+      {
+        "nama_matkul": "Analisis Bayesian",
+        "dosen_pengajar": [
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Teknik Simulasi Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Proses Stokastik Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Data Analitik Enterprise",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Organisasi Data lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Pengontrolan Proses Terotomasi",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Perancangan Kualitas Cerdas",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Reliabilitas",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Statistika Konsulting",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Statistika",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Ekonometrika",
+        "dosen_pengajar": [
+          "Dr. Ir. Setiawan, M.S.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D"
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Finansial",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Deret Waktu",
+        "dosen_pengajar": [
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Pembelajaran Mesin Statistika Lanjut",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Kapita Selekta Statistika Terapan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Statistika Ofisial",
+        "dosen_pengajar": [
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc",
+          "Dr. Dra. Ismaini Zain, M.Si"
+        ]
+      },
+      {
+        "nama_matkul": "Regresi Nonparametrik Lanjut",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Riset Pemasaran",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Kependudukan",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Data Kualitatif",
+        "dosen_pengajar": [
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Survival",
+        "dosen_pengajar": [
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Spasial",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Meta",
+        "dosen_pengajar": [
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D."
+        ]
+      },
+      {
+        "nama_matkul": "Desain Eksperimen Lanjut",
+        "dosen_pengajar": [
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Neni Alya Firdausanti, S.Si, M.Stat., Ph.D.",
+          "Prof.Dr. Drs. Purhadi, M.Sc."
+        ]
+      }
+    ],
+    "mata_kuliah_matrikulasi": [
+      {
+        "nama_matkul": "Matrikulasi Komputasi Statistika",
+        "dosen_pengajar": [
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Dr. Muhammad Ahsan, S.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Matrikulasi Analisis Data",
+        "dosen_pengajar": [
+          "Widhianingsih Tintrim Dwi Ary, S.Si, M.Stat, Ph.D.",
+          "Dr. Dra. Agnes Tuti Rumiati, M.Sc"
+        ]
+      },
+      {
+        "nama_matkul": "Matrikulasi Analisis Statistika",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Matrikulasi Statistika Matematika",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Prof.Dr. Drs. Purhadi, M.Sc."
+        ]
+      }
+    ]
+  },
+  "s3-stat": {
+    "reguler": {
+      "semester_1": [
+        {
+          "nama_matkul": "Statistika Matematika Lanjut",
+          "dosen_pengajar": [
+            "Prof.Dr. Drs. Purhadi, M.Sc.",
+            "Dr. Wibawati, S.Si.,M.Si.",
+            "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+            "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Model Linier Tergeneralisir",
+          "dosen_pengajar": [
+            "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+            "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+            "Prof.Dr. Drs. Purhadi, M.Sc."
+          ]
+        },
+        {
+          "nama_matkul": "Filsafat Ilmu dan Statistika",
+          "dosen_pengajar": [
+            "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+            "Prof. Dr. Drs. I Nyoman Budiantara, M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Bahasa Inggris",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_2": [
+        {
+          "nama_matkul": "Penulisan Ilmiah",
+          "dosen_pengajar": [
+            "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+            "Dr. Santi Wulan Purnami, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Disertasi I",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Pilihan Bidang I",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_3": [
+        {
+          "nama_matkul": "Disertasi II",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi I",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_4": [
+        {
+          "nama_matkul": "Disertasi III",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi II",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_5": [
+        {
+          "nama_matkul": "Disertasi IV",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi III",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_6": [
+        {
+          "nama_matkul": "Disertasi V",
+          "dosen_pengajar": []
+        }
+      ]
+    },
+    "riset": {
+      "semester_1": [
+        {
+          "nama_matkul": "Filsafat Ilmu dan Statistika",
+          "dosen_pengajar": [
+            "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+            "Prof. Dr. Drs. I Nyoman Budiantara, M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Bahasa Inggris",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Penulisan Ilmiah",
+          "dosen_pengajar": [
+            "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+            "Dr. Santi Wulan Purnami, S.Si., M.Si."
+          ]
+        },
+        {
+          "nama_matkul": "Disertasi Riset I",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_2": [
+        {
+          "nama_matkul": "Publikasi Riset I",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Disertasi Riset II",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_3": [
+        {
+          "nama_matkul": "Disertasi Riset III",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_4": [
+        {
+          "nama_matkul": "Disertasi Riset IV",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi Riset II",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_5": [
+        {
+          "nama_matkul": "Disertasi Riset V",
+          "dosen_pengajar": []
+        },
+        {
+          "nama_matkul": "Publikasi Riset III",
+          "dosen_pengajar": []
+        }
+      ],
+      "semester_6": [
+        {
+          "nama_matkul": "Disertasi Riset VI",
+          "dosen_pengajar": []
+        }
+      ]
+    },
+    "mata_kuliah_pilihan": [
+      {
+        "nama_matkul": "Komputasi Statistika Intensif Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Analisis Bayesian Lanjut",
+        "dosen_pengajar": [
+          "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Pengontrolan Proses Lanjut",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. Muhammad Mashuri, M.T.",
+          "Dr. Wibawati, S.Si.,M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Metode Optimasi Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Ekonometrika Lanjut",
+        "dosen_pengajar": [
+          "Dr. Ir. Setiawan, M.S.",
+          "Dr. Muhammad Sjahid Akbar, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Deret Waktu Lanjut",
+        "dosen_pengajar": [
+          "Dr. Irhamah, S.Si., M.Si.",
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Statistika Finansial Lanjut",
+        "dosen_pengajar": [
+          "Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Kapita Selekta",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Regresi Nonparametrik dan Semiparametrik",
+        "dosen_pengajar": [
+          "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "Prof. Dr. Vita Ratnasari, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Multivariat Lanjut",
+        "dosen_pengajar": [
+          "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "Dr. Sutikno, S.Si., M.Si.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si."
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Data Kategori Lanjut",
+        "dosen_pengajar": [
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "Santi Puteri Rahayu, S.Si., M.Si., Ph.D"
+        ]
+      },
+      {
+        "nama_matkul": "Analisis Survival Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Statistika Spasial Lanjut",
+        "dosen_pengajar": [
+          "Prof.Dr. Drs. Purhadi, M.Sc.",
+          "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "Dr. Achmad Choiruddin, S.Si, M.Sc."
+        ]
+      },
+      {
+        "nama_matkul": "Pemodelan Persamaan Struktural Tergeneralisasi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Biostatistika dan Epidemiologi",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Statistika Bioinformatik Lanjut",
+        "dosen_pengajar": []
+      },
+      {
+        "nama_matkul": "Statistika Nilai Ekstrem",
+        "dosen_pengajar": []
+      }
+    ]
+  }
+}

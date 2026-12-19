@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f9f9f9;
+    color: #111111;
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+
+  body {
+    background-image: radial-gradient(#d4d4d8 1.1px, transparent 1.1px);
+    background-size: 20px 20px;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply bg-white border-2 border-ink rounded-2xl shadow-brutal;
+  }
+
+  .brutal-card-sm {
+    @apply bg-white border-2 border-ink rounded-xl shadow-brutal-sm;
+  }
+
+  .brutal-btn {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-bold border-2 border-ink rounded-xl shadow-brutal-md transition-transform duration-100 select-none cursor-pointer;
+  }
+
+  .brutal-btn:hover:not(:disabled) {
+    @apply -translate-x-[1px] -translate-y-[1px] shadow-brutal;
+  }
+
+  .brutal-btn:active:not(:disabled) {
+    @apply translate-x-[2px] translate-y-[2px] shadow-brutal-sm;
+  }
+
+  .brutal-btn:disabled {
+    @apply opacity-50 cursor-not-allowed shadow-none;
+  }
+
+  .brutal-input {
+    @apply w-full bg-white border-2 border-ink rounded-xl px-3 py-2 text-sm font-medium text-ink placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-cool-indigo/40 focus:border-cobalt-pulse;
+  }
+
+  .brutal-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-bold border-2 border-ink rounded-full whitespace-nowrap;
+  }
+}
+
+/* Custom crisp scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2758a8;
+}

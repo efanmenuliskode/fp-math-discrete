@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "departemen": "Departemen Statistika",
+    "institusi": "Institut Teknologi Sepuluh Nopember (ITS)",
+    "sumber_utama": "https://www.its.ac.id/statistika/dosen-staff/daftar-dosen/",
+    "sumber_pendukung": [
+      "https://www.its.ac.id/statistika/fasilitas/laboratorium/statistika-komputasi-dan-sains-data/",
+      "https://www.its.ac.id/statistika/fasilitas/laboratorium/analitika-data-bisnis-dan-industri/",
+      "https://www.its.ac.id/statistika/fasilitas/laboratorium/analitika-data-ekonomi-dan-finansial/",
+      "https://www.its.ac.id/statistika/fasilitas/laboratorium/statistika-dan-sains-data-lingkungan-dan-kesehatan/"
+    ],
+    "total_dosen_tetap_terverifikasi": 35,
+    "catatan": [
+      "Halaman /daftar-dosen/ memuat kartu dosen secara dinamis, sehingga daftar dikompilasi dari halaman resmi tiap laboratorium dan profil individu dosen di its.ac.id/statistika/.",
+      "Daftar dosen tetap telah disinkronkan dengan data pengampu mata kuliah (matkul_dan_dosen_statistika_its.json), mencakup Prof. Dr. Vita Ratnasari, Erma Oktania Permatasari, Hasri Wiji Aqsari, dan Naufal Luthfan Tasbihi.",
+      "Untuk Lab. Analitika Data Sosial dan Statistika Ofisial, data dikompilasi dari halaman profil dosen terindeks; jabatan Kepala Lab terbaru belum terverifikasi.",
+      "Bagian Adjunct Professor hanya memuat nama yang terverifikasi dari publikasi resmi Departemen Statistika ITS tahun 2026."
+    ]
+  },
+  "laboratorium": [
+    {
+      "nama_lab": "Lab. Statistika Komputasi dan Sains Data",
+      "kepala_lab": "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+      "dosen": [
+        {
+          "nama": "Prof. Drs. Nur Iriawan, M.IKom., Ph.D.",
+          "peran_lab": "Kepala Laboratorium"
+        },
+        {
+          "nama": "Dr. Dra. Kartika Fithriasari, M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Dr. Irhamah, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Prof. Dr.rer.pol. Heri Kuswanto, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Adatul Mukarromah, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Tintrim Dwi Ary Widhianingsih, S.Si., M.Stat., Ph.D.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Muhamad Syukron, S.Stat., MAI.",
+          "peran_lab": "Anggota"
+        }
+      ]
+    },
+    {
+      "nama_lab": "Lab. Analitika Data Bisnis dan Industri",
+      "kepala_lab": "Dr. Muhammad Ahsan, S.Si.",
+      "dosen": [
+        {
+          "nama": "Dr. Muhammad Ahsan, S.Si.",
+          "peran_lab": "Kepala Laboratorium"
+        },
+        {
+          "nama": "Prof. Dr. M. Mashuri, MT.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Dr. Wibawati, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Diaz Fitra Aksioma, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Novri Suhermi, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Rahmatin Nur Amalia, S.Stat., M.Si.",
+          "peran_lab": "Anggota"
+        }
+      ]
+    },
+    {
+      "nama_lab": "Lab. Analitika Data Ekonomi dan Finansial",
+      "kepala_lab": "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+      "dosen": [
+        {
+          "nama": "Dr. Muhammad Sjahid Akbar, S.Si., M.Si.",
+          "peran_lab": "Kepala Laboratorium"
+        },
+        {
+          "nama": "Prof. Dr. Ir. Setiawan, M.S.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Santi Puteri Rahayu, S.Si., M.Si., Ph.D.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Prof. Dr.rer.pol. Dedy Dwi Prastyo, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Neni Alya Firdausanti, S.Si., M.Stat., Ph.D.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Veniola Forestryani, S.Si., M.Stat.",
+          "peran_lab": "Anggota",
+          "email": "veniola@its.ac.id",
+          "bidang_keahlian": [
+            "Financial Econometrics",
+            "Time Series Forecasting"
+          ]
+        },
+        {
+          "nama": "Hasri Wiji Aqsari, M.Stat.",
+          "peran_lab": "Anggota",
+          "bidang_keahlian": [
+            "Financial Risk Analysis",
+            "Time Series"
+          ]
+        }
+      ]
+    },
+    {
+      "nama_lab": "Lab. Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "kepala_lab": "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+      "dosen": [
+        {
+          "nama": "Prof. Dr. Bambang Widjanarko Otok, S.Si., M.Si.",
+          "peran_lab": "Kepala Laboratorium"
+        },
+        {
+          "nama": "Prof. Dr. Drs. Purhadi, M.Sc.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Dr. Sutikno, S.Si., M.Si.",
+          "peran_lab": "Anggota",
+          "email": "sutikno_stat@its.ac.id"
+        },
+        {
+          "nama": "Dr. Santi Wulan Purnami, S.Si., M.Si.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Jerry Dwi Trijoyo Purnomo, S.Si., M.Si., Ph.D.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Shofi Andari, S.Stat., M.Si., Ph.D.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Dr. Achmad Choiruddin, S.Si., M.Sc.",
+          "peran_lab": "Anggota"
+        },
+        {
+          "nama": "Naufal Luthfan Tasbihi, M.Stat.",
+          "peran_lab": "Anggota",
+          "bidang_keahlian": [
+            "Spatial Statistics",
+            "Spatial Point Processes"
+          ]
+        }
+      ]
+    },
+    {
+      "nama_lab": "Lab. Analitika Data Sosial dan Statistika Ofisial",
+      "kepala_lab": null,
+      "status_kelengkapan": "Parsial (dari profil individu terindeks)",
+      "dosen": [
+        {
+          "nama": "Prof. Dr. Drs. I Nyoman Budiantara, M.Si.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Nonparametric and Semiparametric Regression"
+          ]
+        },
+        {
+          "nama": "Dr. Dra. Ismaini Zain, M.Si.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Population Studies",
+            "Sampling Methods"
+          ]
+        },
+        {
+          "nama": "Dr. Dra. Agnes Tuti Rumiati, M.Sc.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Official Statistics",
+            "Sampling Methods",
+            "Small Area Estimation"
+          ]
+        },
+        {
+          "nama": "Dea Saraswati Pramaningrum, S.Stat., M.Stat.",
+          "peran_lab": "Dosen",
+          "email": "dea.pramaningrum@its.ac.id",
+          "bidang_keahlian": [
+            "Nonparametric Regression"
+          ]
+        },
+        {
+          "nama": "Husna Mir'atin Nuroini, S.Stat., M.Stat.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Extreme Value Theory",
+            "Statistika Spasial"
+          ]
+        },
+        {
+          "nama": "Prof. Dr. Vita Ratnasari, S.Si., M.Si.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Categorical Data Analysis",
+            "Official Statistics",
+            "Nonparametric Regression"
+          ]
+        },
+        {
+          "nama": "Erma Oktania Permatasari, S.Si., M.Si.",
+          "peran_lab": "Dosen",
+          "bidang_keahlian": [
+            "Nonparametric Regression",
+            "Data Analytics"
+          ]
+        }
+      ]
+    }
+  ],
+  "adjunct_professor": {
+    "status_kelengkapan": "Parsial (dari rilis berita resmi Departemen Statistika ITS 2026)",
+    "daftar": [
+      {
+        "nama": "Prof. Dr. Muhammad Hisyam Lee",
+        "peran": "Adjunct Professor"
+      },
+      {
+        "nama": "Prof. Dr. Anton Abdulbasah Kamil",
+        "peran": "Visiting Adjunct Professor"
+      }
+    ]
+  }
+}

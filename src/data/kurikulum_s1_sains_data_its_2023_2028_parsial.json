@@ -1,0 +1,280 @@
+{
+  "metadata": {
+    "program_studi": "S1 Sains Data",
+    "departemen": "Departemen Statistika",
+    "institusi": "Institut Teknologi Sepuluh Nopember (ITS)",
+    "kurikulum": "2023-2028",
+    "sumber_url": "https://www.its.ac.id/statistika/akademik/program-studi/s1-sains-data/kurikulum-2023-2028/",
+    "status_ekstraksi": "Parsial (Semester I sampai V)",
+    "catatan": [
+      "Pemetaan tahun mahasiswa: Tahun 1 (Semester I-II), Tahun 2 (Semester III-IV), Tahun 3 (Semester V-VI), Tahun 4 (Semester VII-VIII).",
+      "Konten halaman web terpotong oleh batas panjang pembacaan tepat setelah mata kuliah SD234506 (Text Mining) pada Semester V.",
+      "Data Semester VI, Semester VII, Semester VIII, dan Daftar Mata Kuliah Pilihan belum termuat dan perlu dilengkapi dari halaman sumber."
+    ]
+  },
+  "ringkasan_per_tahun_terambil": [
+    {
+      "tahun": 1,
+      "semester": [
+        1,
+        2
+      ],
+      "total_sks": 36
+    },
+    {
+      "tahun": 2,
+      "semester": [
+        3,
+        4
+      ],
+      "total_sks": 41
+    },
+    {
+      "tahun": 3,
+      "semester": [
+        5
+      ],
+      "total_sks_sementara": 20,
+      "catatan": "Hanya Semester V yang terambil; Semester VI terpotong"
+    },
+    {
+      "tahun": 4,
+      "semester": [
+        7,
+        8
+      ],
+      "total_sks": null,
+      "catatan": "Belum terambil (terpotong)"
+    }
+  ],
+  "sebaran_per_semester": [
+    {
+      "semester": 1,
+      "tahun_mahasiswa": 1,
+      "total_sks": 19,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SB234101",
+          "nama_mk": "Biologi",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SM234101",
+          "nama_mk": "Kalkulus I",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234101",
+          "nama_mk": "Aljabar Linear",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SF234103",
+          "nama_mk": "Fisika Mekanika",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234102",
+          "nama_mk": "Statistika Dasar",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234103",
+          "nama_mk": "Dasar Pemrograman",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234104",
+          "nama_mk": "Pengantar Sains Data",
+          "sks": 2,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 2,
+      "tahun_mahasiswa": 1,
+      "total_sks": 17,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SM234201",
+          "nama_mk": "Kalkulus II",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234201",
+          "nama_mk": "Teori Statistika I",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234202",
+          "nama_mk": "Metode Numerik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234203",
+          "nama_mk": "Manajemen Basis Data",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234204",
+          "nama_mk": "Pemrograman Open Source",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234205",
+          "nama_mk": "Visualisasi Data Eksploratori",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 3,
+      "tahun_mahasiswa": 2,
+      "total_sks": 21,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SD234301",
+          "nama_mk": "Matematika Diskrit",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234302",
+          "nama_mk": "Teori Statistika II",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234303",
+          "nama_mk": "Data Warehouse",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234304",
+          "nama_mk": "Teknik Sampling dan Data Wrangling",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234305",
+          "nama_mk": "Pengantar Struktur Data dan Algoritma",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234306",
+          "nama_mk": "Pemodelan Statistika",
+          "sks": 4,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 4,
+      "tahun_mahasiswa": 2,
+      "total_sks": 20,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SD234401",
+          "nama_mk": "Data Privacy and Security",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234402",
+          "nama_mk": "Komputasi Sains Data",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234403",
+          "nama_mk": "Pemodelan Stokastik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234404",
+          "nama_mk": "Analisis Data Multivariat",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234405",
+          "nama_mk": "Data Mining",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234406",
+          "nama_mk": "Desain dan Analisis Simulasi",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234407",
+          "nama_mk": "Metode Optimasi",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 5,
+      "tahun_mahasiswa": 3,
+      "total_sks": 20,
+      "catatan": "Total SKS sementara dari 6 MK yang terbaca; halaman terpotong setelah SD234506.",
+      "mata_kuliah": [
+        {
+          "kode_mk": "SD234501",
+          "nama_mk": "Pengolahan Citra dan Suara",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234502",
+          "nama_mk": "Unsupervised Machine Learning",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234503",
+          "nama_mk": "Metode Optimasi Metaheuristik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234504",
+          "nama_mk": "Supervised Machine Learning",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234505",
+          "nama_mk": "Analisis Big Data",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SD234506",
+          "nama_mk": "Text Mining",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    }
+  ]
+}

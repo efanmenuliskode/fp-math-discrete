@@ -1,0 +1,727 @@
+{
+  "metadata": {
+    "program_studi": "S1 Statistika",
+    "departemen": "Departemen Statistika",
+    "institusi": "Institut Teknologi Sepuluh Nopember (ITS)",
+    "kurikulum": "2023-2028",
+    "sumber_url": "https://www.its.ac.id/statistika/akademik/program-studi/s1-statistika/kurikulum-2023-2028/",
+    "total_sks_kelulusan": 144,
+    "total_tahun": 4,
+    "total_semester": 8,
+    "catatan": [
+      "Pemetaan tahun mahasiswa: Tahun 1 (Semester I-II), Tahun 2 (Semester III-IV), Tahun 3 (Semester V-VI), Tahun 4 (Semester VII-VIII).",
+      "Pada tabel Semester VII, mata kuliah Agama (UG2349xx) tertulis 2 SKS, sedangkan pada tabel Daftar Mata Kuliah Agama di ITS (UG234901-UG234906) masing-masing tertulis 3 SKS sesuai sumber asli.",
+      "Pada Daftar Mata Kuliah Pilihan, digit ke-6 kode MK menunjukkan semester penawaran umumnya: '6' (SS2346xx) untuk Semester VI / Tahun 3, dan '7' (SS2347xx) untuk Semester VII / Tahun 4."
+    ]
+  },
+  "ringkasan_per_tahun": [
+    {
+      "tahun": 1,
+      "semester": [
+        1,
+        2
+      ],
+      "total_sks": 36
+    },
+    {
+      "tahun": 2,
+      "semester": [
+        3,
+        4
+      ],
+      "total_sks": 42
+    },
+    {
+      "tahun": 3,
+      "semester": [
+        5,
+        6
+      ],
+      "total_sks": 40
+    },
+    {
+      "tahun": 4,
+      "semester": [
+        7,
+        8
+      ],
+      "total_sks": 26
+    }
+  ],
+  "sebaran_per_semester": [
+    {
+      "semester": 1,
+      "tahun_mahasiswa": 1,
+      "total_sks": 19,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SM234101",
+          "nama_mk": "Kalkulus I",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SF234103",
+          "nama_mk": "Fisika Mekanika",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SB234101",
+          "nama_mk": "Biologi",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234101",
+          "nama_mk": "Pemrograman Komputer",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234102",
+          "nama_mk": "Matriks",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234103",
+          "nama_mk": "Pengantar Metode Statistika",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 2,
+      "tahun_mahasiswa": 1,
+      "total_sks": 17,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SM234201",
+          "nama_mk": "Kalkulus II",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234204",
+          "nama_mk": "Analisis Numerik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234205",
+          "nama_mk": "Basis Data",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234206",
+          "nama_mk": "Komputasi Statistika",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234207",
+          "nama_mk": "Pengantar Teori Peluang",
+          "sks": 4,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 3,
+      "tahun_mahasiswa": 2,
+      "total_sks": 21,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SS234308",
+          "nama_mk": "Analisis Regresi",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234309",
+          "nama_mk": "Statistika Ofisial",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234310",
+          "nama_mk": "Teknik Sampling dan Survei",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234311",
+          "nama_mk": "Statistika Matematika",
+          "sks": 5,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234312",
+          "nama_mk": "Matematika Lanjut",
+          "sks": 4,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234313",
+          "nama_mk": "Desain Eksperimen",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 4,
+      "tahun_mahasiswa": 2,
+      "total_sks": 21,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SS234414",
+          "nama_mk": "Proses Stokastik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234415",
+          "nama_mk": "Statistika Pengontrolan Kualitas",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234416",
+          "nama_mk": "Pengantar Ekonometrika",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234417",
+          "nama_mk": "Statistika Non Parametrik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234418",
+          "nama_mk": "Pengantar Analisis Survival",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234419",
+          "nama_mk": "Analisis Multivariat Terapan",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234420",
+          "nama_mk": "Analisis Data Kategorik",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 5,
+      "tahun_mahasiswa": 3,
+      "total_sks": 20,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SS234521",
+          "nama_mk": "Teknik Simulasi",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234522",
+          "nama_mk": "Data Mining dan Visualisasi",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234523",
+          "nama_mk": "Analisis Data Statistik",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234524",
+          "nama_mk": "Inovasi Bisnis Statistik",
+          "sks": 5,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234525",
+          "nama_mk": "Pengantar Analisis Deret Waktu",
+          "sks": 3,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234526",
+          "nama_mk": "Statistical Machine Learning",
+          "sks": 3,
+          "jenis": "Wajib"
+        }
+      ]
+    },
+    {
+      "semester": 6,
+      "tahun_mahasiswa": 3,
+      "total_sks": 20,
+      "mata_kuliah": [
+        {
+          "kode_mk": "UG234911",
+          "nama_mk": "Pancasila",
+          "sks": 2,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": "UG234914",
+          "nama_mk": "Bahasa Inggris",
+          "sks": 2,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": "UG234915",
+          "nama_mk": "Kewirausahaan Berbasis Teknologi",
+          "sks": 2,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": "UG234912",
+          "nama_mk": "Bahasa Indonesia",
+          "sks": 2,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan Pengayaan",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan I",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan II",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan III",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        }
+      ]
+    },
+    {
+      "semester": 7,
+      "tahun_mahasiswa": 4,
+      "total_sks": 20,
+      "mata_kuliah": [
+        {
+          "kode_mk": "UG2349xx",
+          "nama_mk": "Agama",
+          "sks": 2,
+          "jenis": "Wajib Universitas (pilih salah satu)"
+        },
+        {
+          "kode_mk": "UG234913",
+          "nama_mk": "Kewarganegaraan",
+          "sks": 2,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": "SS234742",
+          "nama_mk": "Metodologi Penelitian",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "SS234758",
+          "nama_mk": "Kerja Praktik",
+          "sks": 2,
+          "jenis": "Wajib"
+        },
+        {
+          "kode_mk": "UG234916",
+          "nama_mk": "Aplikasi Teknologi dan Transformasi Digital",
+          "sks": 3,
+          "jenis": "Wajib Universitas"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan IV",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan V",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        },
+        {
+          "kode_mk": null,
+          "nama_mk": "MK Pilihan VI",
+          "sks": 3,
+          "jenis": "Slot Pilihan"
+        }
+      ]
+    },
+    {
+      "semester": 8,
+      "tahun_mahasiswa": 4,
+      "total_sks": 6,
+      "mata_kuliah": [
+        {
+          "kode_mk": "SS234862",
+          "nama_mk": "Final Project",
+          "sks": 6,
+          "jenis": "Wajib"
+        }
+      ]
+    }
+  ],
+  "daftar_mata_kuliah_agama": {
+    "tahun_mahasiswa": 4,
+    "semester": 7,
+    "catatan_sks": "Pada tabel daftar MK Agama di situs tertulis 3 SKS, sementara di tabel Semester VII tertulis 2 SKS.",
+    "pilihan": [
+      {
+        "kode_mk": "UG234901",
+        "nama_mk": "Agama Islam",
+        "sks_di_tabel_agama": 3
+      },
+      {
+        "kode_mk": "UG234902",
+        "nama_mk": "Agama Kristen",
+        "sks_di_tabel_agama": 3
+      },
+      {
+        "kode_mk": "UG234903",
+        "nama_mk": "Agama Katolik",
+        "sks_di_tabel_agama": 3
+      },
+      {
+        "kode_mk": "UG234904",
+        "nama_mk": "Agama Hindu",
+        "sks_di_tabel_agama": 3
+      },
+      {
+        "kode_mk": "UG234905",
+        "nama_mk": "Agama Buddha",
+        "sks_di_tabel_agama": 3
+      },
+      {
+        "kode_mk": "UG234906",
+        "nama_mk": "Agama Khonghucu",
+        "sks_di_tabel_agama": 3
+      }
+    ]
+  },
+  "daftar_mata_kuliah_pilihan": [
+    {
+      "no": 1,
+      "kode_mk": "SS234627",
+      "nama_mk": "Sistem Informasi Manajemen",
+      "sks": 3,
+      "rmk": "Statistika Komputasi dan Sains Data",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 2,
+      "kode_mk": "SS234628",
+      "nama_mk": "Struktur Data dan Algoritma",
+      "sks": 3,
+      "rmk": "Statistika Komputasi dan Sains Data",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 3,
+      "kode_mk": "SS234741",
+      "nama_mk": "Analisis Bayesian Komputasional",
+      "sks": 3,
+      "rmk": "Statistika Komputasi dan Sains Data",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 4,
+      "kode_mk": "SS234629",
+      "nama_mk": "Analisis Keputusan Bisnis",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 5,
+      "kode_mk": "SS234630",
+      "nama_mk": "Analisis Reliabilitas",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 6,
+      "kode_mk": "SS234631",
+      "nama_mk": "Manajemen Operasi",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 7,
+      "kode_mk": "SS234743",
+      "nama_mk": "Manajemen Kualitas",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 8,
+      "kode_mk": "SS234744",
+      "nama_mk": "Perancangan Kualitas",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 9,
+      "kode_mk": "SS234746",
+      "nama_mk": "Riset Operasi",
+      "sks": 3,
+      "rmk": "Analitika Data Bisnis dan Industri",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 10,
+      "kode_mk": "SS234632",
+      "nama_mk": "Matematika Keuangan",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 11,
+      "kode_mk": "SS234633",
+      "nama_mk": "Akuntansi",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 12,
+      "kode_mk": "SS234634",
+      "nama_mk": "Analisis Finansial",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 13,
+      "kode_mk": "SS234635",
+      "nama_mk": "Aktuaria",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 14,
+      "kode_mk": "SS234747",
+      "nama_mk": "Analisis Risiko dan Optimasi Portofolio",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 15,
+      "kode_mk": "SS234745",
+      "nama_mk": "Analitika Bisnis",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 16,
+      "kode_mk": "SS234748",
+      "nama_mk": "Pengantar Teori Ekonomi",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 17,
+      "kode_mk": "SS234749",
+      "nama_mk": "Ekonometrika Deret Waktu",
+      "sks": 3,
+      "rmk": "Analitika Data Ekonomi dan Finansial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 18,
+      "kode_mk": "SS234636",
+      "nama_mk": "Regresi Non Parametrik",
+      "sks": 3,
+      "rmk": "Analitika Data Sosial dan Statistika Ofisial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 19,
+      "kode_mk": "SS234637",
+      "nama_mk": "Metode Riset Sosial",
+      "sks": 3,
+      "rmk": "Analitika Data Sosial dan Statistika Ofisial",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 20,
+      "kode_mk": "SS234750",
+      "nama_mk": "Studi Kependudukan",
+      "sks": 3,
+      "rmk": "Analitika Data Sosial dan Statistika Ofisial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 21,
+      "kode_mk": "SS234751",
+      "nama_mk": "Riset Pemasaran",
+      "sks": 3,
+      "rmk": "Analitika Data Sosial dan Statistika Ofisial",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 22,
+      "kode_mk": "SS234638",
+      "nama_mk": "Pengantar Statistika Klimatologi",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 23,
+      "kode_mk": "SS234752",
+      "nama_mk": "Pengantar Statistika Spasial",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 24,
+      "kode_mk": "SS234753",
+      "nama_mk": "Pengantar Biostatistika dan Epidemologi",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 25,
+      "kode_mk": "SS234754",
+      "nama_mk": "Introduction to Clinical Trials",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 26,
+      "kode_mk": "SS234755",
+      "nama_mk": "Pengantar Statistika Bioinformatik",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 27,
+      "kode_mk": "SS234756",
+      "nama_mk": "Pemodelan Persamaan Struktural",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 28,
+      "kode_mk": "SS234757",
+      "nama_mk": "Pengantar Meta Analisis",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 29,
+      "kode_mk": "SS234639",
+      "nama_mk": "Magang",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 30,
+      "kode_mk": "SS234640",
+      "nama_mk": "Topik Khusus Statistika Teori",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 6,
+      "tahun_mahasiswa": 3
+    },
+    {
+      "no": 31,
+      "kode_mk": "SS234759",
+      "nama_mk": "Topik Khusus Statistika Pemodelan",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 32,
+      "kode_mk": "SS234760",
+      "nama_mk": "Topik Khusus Statistika Terapan",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    },
+    {
+      "no": 33,
+      "kode_mk": "SS234761",
+      "nama_mk": "Topik Khusus Statistika Sains Data",
+      "sks": 3,
+      "rmk": "Statistika dan Sains Data Lingkungan dan Kesehatan",
+      "semester_penawaran": 7,
+      "tahun_mahasiswa": 4
+    }
+  ]
+}
