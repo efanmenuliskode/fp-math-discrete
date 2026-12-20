@@ -134,21 +134,37 @@ function computeClusterLayout(
 function getEdgeStyle<R extends ConflictReason>(edge: GraphEdge<R>, emphasized: boolean) {
   const reasons = edge.reasons;
   if (reasons.includes('TIME_OVERLAP' as R)) {
-    return { stroke: '#ca0021', dash: undefined, width: emphasized ? 2.8 : 1.4 };
+    return { stroke: '#ef4444', dash: undefined, width: emphasized ? 2.8 : 1.4 };
   }
   if (reasons.includes('SAME_SEMESTER_MANDATORY' as R)) {
-    return { stroke: emphasized ? '#111111' : '#52525b', dash: undefined, width: emphasized ? 2.5 : 1 };
+    return {
+      stroke: emphasized ? 'var(--graph-edge-emph)' : 'var(--graph-edge-default)',
+      dash: undefined,
+      width: emphasized ? 2.5 : 1,
+    };
   }
   if (reasons.includes('SAME_LECTURER' as R)) {
-    return { stroke: emphasized ? '#c2410c' : '#ff891f', dash: undefined, width: emphasized ? 2.4 : 0.9 };
+    return { stroke: emphasized ? '#fb923c' : '#ff891f', dash: undefined, width: emphasized ? 2.4 : 0.9 };
   }
   if (reasons.includes('SAME_RMK_ELECTIVE' as R)) {
-    return { stroke: emphasized ? '#0c21a4' : '#2758a8', dash: '5 3', width: emphasized ? 2.2 : 0.85 };
+    return {
+      stroke: emphasized ? 'var(--graph-edge-rmk-emph)' : 'var(--graph-edge-rmk)',
+      dash: '5 3',
+      width: emphasized ? 2.2 : 0.85,
+    };
   }
   if (reasons.includes('SAME_ROOM' as R)) {
-    return { stroke: emphasized ? '#111111' : '#71717a', dash: '2 3', width: emphasized ? 2.1 : 0.8 };
+    return {
+      stroke: emphasized ? 'var(--graph-edge-emph)' : 'var(--graph-edge-room)',
+      dash: '2 3',
+      width: emphasized ? 2.1 : 0.8,
+    };
   }
-  return { stroke: emphasized ? '#111111' : '#71717a', dash: undefined, width: emphasized ? 2.2 : 0.9 };
+  return {
+    stroke: emphasized ? 'var(--graph-edge-emph)' : 'var(--graph-edge-room)',
+    dash: undefined,
+    width: emphasized ? 2.2 : 0.9,
+  };
 }
 
 export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
@@ -232,7 +248,7 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
     return (
       <div
         style={{ height }}
-        className="bg-canvas border-2 border-dashed border-ink rounded-2xl flex items-center justify-center p-6 text-center text-sm text-neutral-500 font-serif"
+        className="bg-surface-subtle border-2 border-dashed border-ink rounded-2xl flex items-center justify-center p-6 text-center text-sm text-fg-muted font-serif"
       >
         {emptyMessage}
       </div>
@@ -240,14 +256,14 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
   }
 
   return (
-    <div className="relative bg-canvas border-2 border-ink rounded-2xl overflow-hidden shadow-brutal-sm">
+    <div className="relative bg-surface-subtle border-2 border-ink rounded-2xl overflow-hidden shadow-brutal-sm">
       {/* Zoom controls */}
       <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(2.6, Number((z + 0.25).toFixed(2))))}
           aria-label="Perbesar graf"
-          className="bg-white border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-soft-cloud cursor-pointer"
+          className="bg-white text-ink border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-neutral-100 cursor-pointer"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
@@ -255,7 +271,7 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
           type="button"
           onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.25).toFixed(2))))}
           aria-label="Perkecil graf"
-          className="bg-white border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-soft-cloud cursor-pointer"
+          className="bg-white text-ink border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-neutral-100 cursor-pointer"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
@@ -267,7 +283,7 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
             setPinnedId(null);
           }}
           aria-label="Reset tampilan graf"
-          className="bg-white border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-soft-cloud cursor-pointer"
+          className="bg-white text-ink border-2 border-ink rounded-lg p-1.5 shadow-brutal-sm hover:bg-neutral-100 cursor-pointer"
           title="Reset zoom & pan"
         >
           <Maximize2 className="w-3.5 h-3.5" />
@@ -275,7 +291,7 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
       </div>
 
       {/* Graph stats badge */}
-      <div className="absolute top-3 left-3 z-10 bg-white/95 border-2 border-ink rounded-xl px-2.5 py-1 shadow-brutal-sm font-mono text-[11px] font-bold">
+      <div className="absolute top-3 left-3 z-10 bg-surface/95 text-fg border-2 border-ink rounded-xl px-2.5 py-1 shadow-brutal-sm font-mono text-[11px] font-bold">
         |V| = {visibleNodes.length} • |E| = {visibleEdges.length}
       </div>
 
@@ -437,18 +453,18 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
 
       {/* Hover/Pinned Inspector Card */}
       {focusNode && (
-        <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-10 bg-white border-2 border-ink rounded-xl p-3 shadow-brutal text-xs pointer-events-none">
+        <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-10 bg-surface text-fg border-2 border-ink rounded-xl p-3 shadow-brutal text-xs pointer-events-none">
           <div className="flex items-start justify-between gap-2">
             <span className="font-sans font-extrabold leading-tight">{focusNode.label}</span>
             <span className="font-mono text-[10px] font-bold bg-ink text-white px-1.5 py-0.5 rounded shrink-0">
               deg={focusEdges.length}
             </span>
           </div>
-          <div className="mt-1 font-mono text-[11px] text-neutral-600 flex flex-wrap gap-x-2">
+          <div className="mt-1 font-mono text-[11px] text-fg-muted flex flex-wrap gap-x-2">
             {focusNode.meta?.room && <span>Ruang: {String(focusNode.meta.room)}</span>}
             {focusNode.meta?.sks && <span>• {String(focusNode.meta.sks)} SKS</span>}
             {colorMap[focusNode.id] !== undefined && (
-              <span className="font-bold text-ink">
+              <span className="font-bold text-fg">
                 • C{colorMap[focusNode.id] + 1}
                 {slotLabelsByColor?.[colorMap[focusNode.id]]
                   ? ` (${slotLabelsByColor[colorMap[focusNode.id]]})`
@@ -457,17 +473,17 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
             )}
           </div>
           {(focusNode.meta?.lecturerHalf1 || focusNode.meta?.lecturer) && (
-            <div className="mt-0.5 text-[10.5px] font-semibold text-neutral-700 space-y-0.5">
+            <div className="mt-0.5 text-[10.5px] font-semibold text-fg/90 space-y-0.5">
               {focusNode.meta?.lecturerHalf2 ? (
                 <>
                   <div>
-                    <span className="font-mono text-[9px] bg-blue-haze border border-ink px-1 rounded mr-1">
+                    <span className="font-mono text-[9px] bg-blue-haze text-accent-fg border border-ink px-1 rounded mr-1">
                       W1–8
                     </span>
                     {String(focusNode.meta.lecturerHalf1 ?? focusNode.meta.lecturer)}
                   </div>
                   <div>
-                    <span className="font-mono text-[9px] bg-sage-mist border border-ink px-1 rounded mr-1">
+                    <span className="font-mono text-[9px] bg-sage-mist text-accent-fg border border-ink px-1 rounded mr-1">
                       W9–16
                     </span>
                     {String(focusNode.meta.lecturerHalf2)}
@@ -479,16 +495,16 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
             </div>
           )}
           {focusNode.meta?.lab && (
-            <div className="text-[10px] font-semibold text-cool-indigo">
+            <div className="text-[10px] font-semibold text-cool-indigo dark:text-sky-300">
               {String(focusNode.meta.lab)}
             </div>
           )}
           {focusEdges.length > 0 && (
-            <div className="mt-1.5 pt-1.5 border-t border-neutral-200 flex flex-wrap gap-1">
+            <div className="mt-1.5 pt-1.5 border-t border-neutral-200 dark:border-white/15 flex flex-wrap gap-1">
               {Array.from(new Set(focusEdges.flatMap((e) => e.reasons))).map((reason) => (
                 <span
                   key={reason}
-                  className="font-mono text-[9px] font-bold bg-canvas border border-ink px-1.5 py-0.5 rounded"
+                  className="font-mono text-[9px] font-bold bg-surface-subtle text-fg border border-ink px-1.5 py-0.5 rounded"
                 >
                   {CONFLICT_REASON_LABEL[reason]}
                 </span>
@@ -500,7 +516,7 @@ export function GraphVisualizer<R extends ConflictReason = ConflictReason>({
 
       {/* Subtle hint */}
       {!focusNode && (
-        <div className="absolute bottom-2.5 right-3 font-mono text-[10px] font-semibold text-neutral-500 bg-white/85 px-2 py-0.5 rounded border border-neutral-300">
+        <div className="absolute bottom-2.5 right-3 font-mono text-[10px] font-semibold text-fg-muted bg-surface/90 px-2 py-0.5 rounded border border-ink/40">
           Hover/klik simpul untuk inspeksi • Drag untuk geser
         </div>
       )}

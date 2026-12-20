@@ -28,6 +28,7 @@ export const PROGRAM_META: Record<
     nrpPrefix: string;
     accentHex: string;
     softHex: string;
+    softBgClass: string;
     isPartial: boolean;
     coverageLabel: string;
     description: string;
@@ -42,6 +43,7 @@ export const PROGRAM_META: Record<
     nrpPrefix: '5003',
     accentHex: '#2758a8',
     softHex: '#cbe8ff',
+    softBgClass: 'bg-blue-haze',
     isPartial: false,
     coverageLabel: 'Sem I–VIII • Lengkap (5 RMK & TA)',
     description: 'Kurikulum 2023–2028 lengkap: MK Wajib, 5 RMK Pilihan, MK Agama, Kerja Praktik, dan Final Project.',
@@ -55,6 +57,7 @@ export const PROGRAM_META: Record<
     nrpPrefix: '5054',
     accentHex: '#ff891f',
     softHex: '#d6ead9',
+    softBgClass: 'bg-sage-mist',
     isPartial: true,
     coverageLabel: 'Sem I–V • Parsial (32 MK)',
     description: 'Kurikulum 2023–2028 parsial (Semester I–V). Semester VI–VIII & Pilihan dapat ditambah lewat Kelola Matkul.',

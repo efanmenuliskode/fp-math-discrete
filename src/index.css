@@ -2,27 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --rgb-canvas: 249 249 249;           /* #f9f9f9 */
+  --rgb-surface: 255 255 255;          /* #ffffff */
+  --rgb-surface-subtle: 244 244 245;   /* #f4f4f5 */
+  --rgb-soft-cloud: 255 250 253;       /* #fffafd */
+  --rgb-ink: 17 17 17;                 /* #111111 */
+  --rgb-fg: 17 17 17;                  /* #111111 */
+  --rgb-fg-muted: 82 82 91;            /* #52525b */
+  --rgb-accent-fg: 17 17 17;           /* #111111 */
+  --rgb-sunset-pop: 255 137 31;        /* #ff891f */
+  --rgb-cool-indigo: 39 88 168;        /* #2758a8 */
+  --rgb-cobalt-pulse: 12 33 164;       /* #0c21a4 */
+  --rgb-poppy-flame: 202 0 33;         /* #ca0021 */
+  --rgb-sage-mist: 214 234 217;        /* #d6ead9 */
+  --rgb-blue-haze: 203 232 255;        /* #cbe8ff */
+  --rgb-blue-breeze: 184 199 248;      /* #b8c7f8 */
+  --rgb-spring-field: 212 214 125;     /* #d4d67d */
+  --dot-color: #d4d4d8;
+  --scroll-track: #f1f1f1;
+  --scroll-thumb: #111111;
+  --scroll-thumb-hover: #2758a8;
+  --graph-edge-default: #52525b;
+  --graph-edge-emph: #111111;
+  --graph-edge-rmk: #2758a8;
+  --graph-edge-rmk-emph: #0c21a4;
+  --graph-edge-room: #71717a;
+  color-scheme: light;
+}
+
+html.dark {
+  /* Referensi 2 ("Setlist") — Warm Espresso Cocoa Neo-Brutalist Dark Palette */
+  --rgb-canvas: 86 58 40;              /* #563a28 warm cocoa canvas */
+  --rgb-surface: 66 44 30;             /* #422c1e roasted walnut panel */
+  --rgb-surface-subtle: 53 34 22;      /* #352216 deeper inset surface */
+  --rgb-soft-cloud: 79 53 37;          /* #4f3525 warm hover highlight */
+  --rgb-ink: 17 17 17;                 /* #111111 crisp brutalist border & shadow */
+  --rgb-fg: 255 248 242;               /* #fff8f2 warm crisp white text */
+  --rgb-fg-muted: 223 203 184;         /* #dfcbb8 warm latte subtext */
+  --rgb-accent-fg: 255 255 255;        /* #ffffff crisp white text on deep Ref 2 accent cards */
+  --rgb-sunset-pop: 240 134 73;        /* #f08649 Ref 2 tangerine orange */
+  --rgb-cool-indigo: 56 123 159;       /* #387b9f Ref 2 ocean cerulean */
+  --rgb-cobalt-pulse: 4 116 74;        /* #04744a Ref 2 forest emerald */
+  --rgb-poppy-flame: 187 47 49;        /* #bb2f31 Ref 2 crimson red */
+  --rgb-sage-mist: 4 116 74;           /* #04744a Ref 2 emerald card */
+  --rgb-blue-haze: 56 123 159;         /* #387b9f Ref 2 ocean blue card */
+  --rgb-blue-breeze: 193 70 110;       /* #c1466e Ref 2 berry rose card */
+  --rgb-spring-field: 140 98 24;       /* #8c6218 warm ochre gold card */
+  --dot-color: #422a1b;
+  --scroll-track: #3a2619;
+  --scroll-thumb: #1f140d;
+  --scroll-thumb-hover: #f08649;
+  --graph-edge-default: #cbb29b;
+  --graph-edge-emph: #fff8f2;
+  --graph-edge-rmk: #7dd3fc;
+  --graph-edge-rmk-emph: #bae6fd;
+  --graph-edge-room: #b5977e;
+  color-scheme: dark;
+}
+
 @layer base {
   html,
   body {
-    background-color: #f9f9f9;
-    color: #111111;
+    background-color: rgb(var(--rgb-canvas));
+    color: rgb(var(--rgb-fg));
     font-family: 'Poppins', system-ui, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   body {
-    background-image: radial-gradient(#d4d4d8 1.1px, transparent 1.1px);
+    background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
     background-size: 20px 20px;
   }
 }
 
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @layer components {
+  .animate-modal-pop {
+    animation: modalPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   .brutal-card {
-    @apply bg-white border-2 border-ink rounded-2xl shadow-brutal;
+    @apply bg-surface text-fg border-2 border-ink rounded-2xl shadow-brutal;
   }
 
   .brutal-card-sm {
-    @apply bg-white border-2 border-ink rounded-xl shadow-brutal-sm;
+    @apply bg-surface text-fg border-2 border-ink rounded-xl shadow-brutal-sm;
   }
 
   .brutal-btn {
@@ -42,7 +117,7 @@
   }
 
   .brutal-input {
-    @apply w-full bg-white border-2 border-ink rounded-xl px-3 py-2 text-sm font-medium text-ink placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-cool-indigo/40 focus:border-cobalt-pulse;
+    @apply w-full bg-white dark:bg-[#2d1c12] border-2 border-ink rounded-xl px-3 py-2 text-sm font-medium text-ink dark:text-fg placeholder:text-neutral-400 dark:placeholder:text-[#ad927c] focus:outline-none focus:ring-2 focus:ring-cool-indigo/40 dark:focus:ring-sunset-pop/40 focus:border-cobalt-pulse dark:focus:border-sunset-pop;
   }
 
   .brutal-badge {
@@ -57,14 +132,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: var(--scroll-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2758a8;
+  background: var(--scroll-thumb-hover);
 }

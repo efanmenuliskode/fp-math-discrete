@@ -278,15 +278,15 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
   const lq = lecturerSearch.trim().toLowerCase();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/55">
-      <div className="brutal-card w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden bg-canvas">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/60 backdrop-blur-[2px]">
+      <div className="brutal-card animate-modal-pop w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden bg-canvas">
         {/* Header */}
         <div className="bg-cool-indigo text-white px-5 py-4 border-b-2 border-ink flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-sans font-extrabold text-lg sm:text-xl leading-tight">
               Katalog Mata Kuliah, Dosen &amp; Lab
             </h2>
-            <p className="font-mono text-xs text-blue-100 mt-0.5">
+            <p className="font-mono text-xs text-white/85 mt-0.5">
               {state.courses.length} sesi total • {ALL_LECTURERS.length} dosen (
               {PERMANENT_LECTURERS.length} tetap + {ADJUNCT_LECTURERS.length} adjunct) •{' '}
               {LABORATORIUM_LIST.length} lab • 16 mgg/sem (W1–8 &amp; W9–16)
@@ -316,12 +316,14 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
 
         {/* Sub-tabs */}
         {!editing && (
-          <div className="grid grid-cols-2 border-b-2 border-ink bg-white">
+          <div className="grid grid-cols-2 border-b-2 border-ink bg-surface">
             <button
               type="button"
               onClick={() => setModalTab('courses')}
               className={`py-2.5 px-4 text-xs sm:text-sm font-extrabold border-r border-ink cursor-pointer inline-flex items-center justify-center gap-2 ${
-                modalTab === 'courses' ? 'bg-spring-field text-ink' : 'text-neutral-600 hover:bg-canvas'
+                modalTab === 'courses'
+                  ? 'bg-spring-field text-accent-fg'
+                  : 'text-fg-muted hover:bg-soft-cloud'
               }`}
             >
               <Building2 className="w-4 h-4" />
@@ -331,7 +333,9 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
               type="button"
               onClick={() => setModalTab('lecturers')}
               className={`py-2.5 px-4 text-xs sm:text-sm font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 ${
-                modalTab === 'lecturers' ? 'bg-spring-field text-ink' : 'text-neutral-600 hover:bg-canvas'
+                modalTab === 'lecturers'
+                  ? 'bg-spring-field text-accent-fg'
+                  : 'text-fg-muted hover:bg-soft-cloud'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -465,7 +469,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                   </select>
                 </div>
 
-                <div className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-3 bg-canvas border-2 border-ink rounded-xl p-3">
+                <div className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-3 bg-surface-subtle border-2 border-ink rounded-xl p-3">
                   <div>
                     <label className="block text-xs font-bold mb-1">
                       Dosen Paruh 1 — Minggu 1–8 (W1–W8)
@@ -497,14 +501,14 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                       </option>
                     ))}
                   </datalist>
-                  <p className="md:col-span-2 text-[10.5px] font-serif text-neutral-600">
+                  <p className="md:col-span-2 text-[10.5px] font-serif text-fg-muted">
                     Umumnya 1 dosen mengajar 8 minggu (total 2 dosen untuk 16 minggu). Konflik graf
-                    hanya muncul jika dosen yang sama mengajar di <strong>paruh yang sama</strong>{' '}
+                    hanya muncul jika dosen yang sama mengajar di <strong className="text-fg">paruh yang sama</strong>{' '}
                     (W1–8 vs W1–8 atau W9–16 vs W9–16).
                   </p>
                   {eligiblePoolForForm.length > 0 && (
-                    <div className="md:col-span-2 pt-2 border-t border-dashed border-ink/40 space-y-1.5">
-                      <div className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-cool-indigo">
+                    <div className="md:col-span-2 pt-2 border-t border-dashed border-ink/40 dark:border-white/20 space-y-1.5">
+                      <div className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-cool-indigo dark:text-sky-300">
                         Pool Dosen Pengampu Resmi MK Ini ({eligiblePoolForForm.length} dosen) — klik
                         untuk pasang:
                       </div>
@@ -520,7 +524,9 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                             <div
                               key={name}
                               className={`inline-flex items-center gap-1 rounded-lg border border-ink px-2 py-0.5 text-[10.5px] ${
-                                isH1 || isH2 ? 'bg-spring-field font-bold' : 'bg-white'
+                                isH1 || isH2
+                                  ? 'bg-spring-field text-accent-fg font-bold'
+                                  : 'bg-surface text-fg'
                               }`}
                             >
                               <span>{name}</span>
@@ -528,7 +534,9 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                                 type="button"
                                 onClick={() => handleLecturerInput(1, name)}
                                 className={`font-mono text-[9px] font-extrabold px-1 rounded border border-ink cursor-pointer ${
-                                  isH1 ? 'bg-ink text-white' : 'bg-blue-haze hover:bg-sunset-pop'
+                                  isH1
+                                    ? 'bg-ink text-white'
+                                    : 'bg-blue-haze text-accent-fg hover:bg-sunset-pop hover:text-ink'
                                 }`}
                                 title="Set sebagai Dosen W1–8"
                               >
@@ -538,7 +546,9 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                                 type="button"
                                 onClick={() => handleLecturerInput(2, name)}
                                 className={`font-mono text-[9px] font-extrabold px-1 rounded border border-ink cursor-pointer ${
-                                  isH2 ? 'bg-ink text-white' : 'bg-sage-mist hover:bg-sunset-pop'
+                                  isH2
+                                    ? 'bg-ink text-white'
+                                    : 'bg-sage-mist text-accent-fg hover:bg-sunset-pop hover:text-ink'
                                 }`}
                                 title="Set sebagai Dosen W9–16"
                               >
@@ -655,7 +665,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="brutal-btn bg-white px-4 py-2 text-sm"
+                  className="brutal-btn bg-white text-ink px-4 py-2 text-sm"
                 >
                   Batal
                 </button>
@@ -672,7 +682,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
               {/* Filter bar */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
                 <div className="lg:col-span-2 relative">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
                   <input
                     className="brutal-input pl-9 text-xs"
                     placeholder="Cari kode, nama MK, dosen, ruang, lab..."
@@ -715,7 +725,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                 </select>
               </div>
 
-              <div className="text-xs font-mono font-semibold text-neutral-600">
+              <div className="text-xs font-mono font-semibold text-fg-muted">
                 Menampilkan {filtered.length} dari {state.courses.length} sesi.
               </div>
 
@@ -730,19 +740,17 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                   return (
                     <div
                       key={course.id}
-                      className="bg-white border-2 border-ink rounded-xl px-3.5 py-2.5 shadow-brutal-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="bg-surface text-fg border-2 border-ink rounded-xl px-3.5 py-2.5 shadow-brutal-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
-                            className="brutal-badge text-[9.5px]"
-                            style={{ backgroundColor: pm.softHex }}
+                            className={`brutal-badge text-[9.5px] ${pm.softBgClass} text-accent-fg`}
                           >
                             {course.program === 'SAINS_DATA' ? 'SD' : 'STAT'}
                           </span>
                           <span
-                            className="brutal-badge text-[10px]"
-                            style={{ backgroundColor: ym.hex }}
+                            className={`brutal-badge text-[10px] ${ym.bgClass} text-accent-fg`}
                           >
                             Sem {course.semester}
                           </span>
@@ -750,36 +758,36 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                           <span className="font-sans font-bold text-sm truncate">
                             {course.name}
                           </span>
-                          <span className="brutal-badge text-[10px] bg-neutral-100">
+                          <span className="brutal-badge text-[10px] bg-surface-subtle text-fg">
                             {course.classLabel}
                           </span>
-                          <span className="brutal-badge text-[10px] bg-white">
+                          <span className="brutal-badge text-[10px] bg-white text-ink">
                             {course.sks} SKS
                           </span>
                           {poolCount > 2 && (
                             <span
-                              className="font-mono text-[9.5px] font-bold bg-canvas border border-neutral-400 px-1.5 py-0.5 rounded-full text-neutral-700"
+                              className="font-mono text-[9.5px] font-bold bg-surface-subtle border border-ink/40 px-1.5 py-0.5 rounded-full text-fg-muted"
                               title={`Tersedia ${poolCount} dosen pengampu resmi pada JSON untuk MK ini (klik Edit untuk mengganti).`}
                             >
                               Pool {poolCount} dosen
                             </span>
                           )}
                         </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-neutral-600 font-mono">
+                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-fg-muted font-mono">
                           <span>{slot ? `${slot.day}, ${slot.label}` : course.slotId}</span>
                           <span>• {course.room}</span>
                         </div>
-                        <div className="mt-1 text-xs text-ink/90">
+                        <div className="mt-1 text-xs text-fg/90">
                           {lec.isTeamTeaching ? (
                             <div className="flex flex-wrap gap-x-3 gap-y-0.5">
                               <span>
-                                <span className="font-mono text-[9.5px] font-extrabold bg-blue-haze border border-ink px-1 rounded mr-1">
+                                <span className="font-mono text-[9.5px] font-extrabold bg-blue-haze text-accent-fg border border-ink px-1 rounded mr-1">
                                   W1–8
                                 </span>
                                 <span className="font-semibold">{lec.half1}</span>
                               </span>
                               <span>
-                                <span className="font-mono text-[9.5px] font-extrabold bg-sage-mist border border-ink px-1 rounded mr-1">
+                                <span className="font-mono text-[9.5px] font-extrabold bg-sage-mist text-accent-fg border border-ink px-1 rounded mr-1">
                                   W9–16
                                 </span>
                                 <span className="font-semibold">{lec.half2}</span>
@@ -788,14 +796,14 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                           ) : (
                             <span className="font-semibold">
                               {lec.half1}{' '}
-                              <span className="font-mono text-[9.5px] font-normal text-neutral-500">
+                              <span className="font-mono text-[9.5px] font-normal text-fg-muted">
                                 (W1–16)
                               </span>
                             </span>
                           )}
                         </div>
                         {course.lab && (
-                          <div className="mt-0.5 text-[10.5px] font-semibold text-cool-indigo">
+                          <div className="mt-0.5 text-[10.5px] font-semibold text-cool-indigo dark:text-sky-300">
                             {course.lab}
                           </div>
                         )}
@@ -804,7 +812,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                         <button
                           type="button"
                           onClick={() => startEdit(course)}
-                          className="brutal-btn bg-blue-haze px-2.5 py-1.5 text-xs"
+                          className="brutal-btn bg-blue-haze text-accent-fg px-2.5 py-1.5 text-xs"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           Edit
@@ -825,7 +833,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                   );
                 })}
                 {filtered.length === 0 && (
-                  <div className="brutal-card p-8 text-center text-sm text-neutral-500">
+                  <div className="brutal-card p-8 text-center text-sm text-fg-muted">
                     Tidak ada sesi mata kuliah yang cocok dengan filter.
                   </div>
                 )}
@@ -835,7 +843,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
             /* LECTURERS & LABS DIRECTORY TAB */
             <div className="space-y-4">
               <div className="relative max-w-md">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" />
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
                 <input
                   className="brutal-input pl-9 text-xs"
                   placeholder="Cari nama dosen, lab, atau bidang keahlian..."
@@ -856,17 +864,17 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                 if (matchingDosen.length === 0) return null;
 
                 return (
-                  <div key={lab.namaLab} className="brutal-card p-4 bg-white space-y-2.5">
+                  <div key={lab.namaLab} className="brutal-card p-4 space-y-2.5">
                     <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-ink pb-2">
                       <div>
                         <h3 className="font-sans font-extrabold text-sm sm:text-base">
                           {lab.namaLab}
                         </h3>
-                        <p className="text-xs font-serif text-neutral-600">
-                          Kepala Lab: <strong>{lab.kepalaLab ?? 'Belum terverifikasi (parsial)'}</strong>
+                        <p className="text-xs font-serif text-fg-muted">
+                          Kepala Lab: <strong className="text-fg">{lab.kepalaLab ?? 'Belum terverifikasi (parsial)'}</strong>
                         </p>
                       </div>
-                      <span className="brutal-badge bg-blue-haze text-[10px]">
+                      <span className="brutal-badge bg-blue-haze text-accent-fg text-[10px]">
                         {lab.dosen.length} dosen • Ruang: {lab.roomName}
                       </span>
                     </div>
@@ -882,23 +890,23 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                         return (
                           <div
                             key={d.nama}
-                            className="bg-canvas border border-ink rounded-xl p-2.5 text-xs space-y-1"
+                            className="bg-surface-subtle text-fg border border-ink rounded-xl p-2.5 text-xs space-y-1"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <span className="font-sans font-bold leading-snug">{d.nama}</span>
                               {d.peranLab === 'Kepala Laboratorium' && (
-                                <span className="bg-sunset-pop border border-ink rounded px-1.5 py-0.5 font-mono text-[9px] font-extrabold shrink-0">
+                                <span className="bg-sunset-pop text-ink border border-ink rounded px-1.5 py-0.5 font-mono text-[9px] font-extrabold shrink-0">
                                   Ka.Lab
                                 </span>
                               )}
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                              <span className="bg-white border border-ink rounded px-1.5 py-0.5 font-bold">
+                              <span className="bg-white text-ink border border-ink rounded px-1.5 py-0.5 font-bold">
                                 {taught.length} jadwal (GJ:{ganjilCount} / GP:{genapCount})
                               </span>
                               {eligibleRefs.length > 0 && (
                                 <span
-                                  className="bg-blue-haze/70 border border-ink rounded px-1.5 py-0.5 font-semibold"
+                                  className="bg-blue-haze/80 text-accent-fg border border-ink rounded px-1.5 py-0.5 font-semibold"
                                   title={eligibleRefs
                                     .map((r) => `${r.program === 'SAINS_DATA' ? 'SD' : 'STAT'}: ${r.courseName}`)
                                     .join(', ')}
@@ -907,7 +915,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                                 </span>
                               )}
                               {isCross && (
-                                <span className="bg-sage-mist border border-ink rounded px-1.5 py-0.5 font-bold inline-flex items-center gap-0.5">
+                                <span className="bg-sage-mist text-accent-fg border border-ink rounded px-1.5 py-0.5 font-bold inline-flex items-center gap-0.5">
                                   <CheckCircle2 className="w-2.5 h-2.5" />
                                   Lintas Prodi
                                 </span>
@@ -921,12 +929,12 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                                   return (
                                     <span
                                       key={`${t.id}-${half}`}
-                                      className={`font-mono text-[9px] border border-neutral-500 rounded px-1 py-0.5 ${
+                                      className={`font-mono text-[9px] border border-ink/50 rounded px-1 py-0.5 ${
                                         half === 'W1_W8'
-                                          ? 'bg-blue-haze/60'
+                                          ? 'bg-blue-haze/75 text-accent-fg'
                                           : half === 'W9_W16'
-                                            ? 'bg-sage-mist/70'
-                                            : 'bg-white'
+                                            ? 'bg-sage-mist/80 text-accent-fg'
+                                            : 'bg-white text-ink'
                                       }`}
                                       title={`${t.name} (${t.classLabel}) • Sem ${t.semester} • ${halfLabel} • ${sl?.day} ${sl?.label}`}
                                     >
@@ -938,7 +946,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                               </div>
                             )}
                             {d.bidangKeahlian && d.bidangKeahlian.length > 0 && (
-                              <p className="text-[10px] font-serif italic text-neutral-600">
+                              <p className="text-[10px] font-serif italic text-fg-muted">
                                 Keahlian: {d.bidangKeahlian.join(', ')}
                               </p>
                             )}
@@ -954,7 +962,7 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
               {ADJUNCT_LECTURERS.some(
                 (a) => !lq || a.nama.toLowerCase().includes(lq) || 'adjunct'.includes(lq)
               ) && (
-                <div className="brutal-card p-4 bg-white space-y-2">
+                <div className="brutal-card p-4 space-y-2">
                   <h3 className="font-sans font-extrabold text-sm border-b-2 border-ink pb-1.5">
                     Adjunct Professor (Departemen Statistika ITS)
                   </h3>
@@ -964,10 +972,10 @@ export const CourseManagerModal: React.FC<CourseManagerModalProps> = ({
                     ).map((adj) => (
                       <div
                         key={adj.nama}
-                        className="bg-spring-field/40 border border-ink rounded-xl p-2.5 flex items-center justify-between gap-2"
+                        className="bg-spring-field/70 text-accent-fg border border-ink rounded-xl p-2.5 flex items-center justify-between gap-2"
                       >
                         <span className="font-bold">{adj.nama}</span>
-                        <span className="font-mono text-[10px] bg-white border border-ink px-1.5 py-0.5 rounded">
+                        <span className="font-mono text-[10px] bg-white text-ink border border-ink px-1.5 py-0.5 rounded">
                           {adj.peranLab}
                         </span>
                       </div>

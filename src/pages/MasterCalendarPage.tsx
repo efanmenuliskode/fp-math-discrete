@@ -325,17 +325,16 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span
-            className="brutal-badge text-ink text-[11px] uppercase tracking-wider mb-2"
-            style={{ backgroundColor: programMeta.softHex }}
+            className={`brutal-badge ${programMeta.softBgClass} text-accent-fg text-[11px] uppercase tracking-wider mb-2`}
           >
             {programMeta.name} • Departemen Statistika ITS
           </span>
           <h1 className="font-sans font-black text-3xl sm:text-4xl tracking-tight leading-none">
             Master Calendar
           </h1>
-          <p className="font-serif text-sm text-neutral-600 mt-1.5">
+          <p className="font-serif text-sm text-fg-muted mt-1.5">
             Kurikulum {programMeta.name} 2023–2028 ({programMeta.coverageLabel}) •{' '}
-            <strong>{SEMESTER_TOTAL_WEEKS} minggu/semester</strong> (Dosen Paruh 1: W1–W8, Dosen
+            <strong className="text-fg">{SEMESTER_TOTAL_WEEKS} minggu/semester</strong> (Dosen Paruh 1: W1–W8, Dosen
             Paruh 2: W9–W16).
           </p>
         </div>
@@ -365,7 +364,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
 
       {/* Partial dataset notice for S1 Sains Data */}
       {programMeta.isPartial && (
-        <div className="bg-spring-field/70 border-2 border-ink rounded-2xl px-4 py-2.5 shadow-brutal-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="bg-spring-field/85 text-accent-fg border-2 border-ink rounded-2xl px-4 py-2.5 shadow-brutal-sm flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 font-semibold">
             <Info className="w-4 h-4 shrink-0" />
             <span>
@@ -386,36 +385,36 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="brutal-card-sm p-3.5 bg-sage-mist">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink/75">
+        <div className="brutal-card-sm p-3.5 bg-sage-mist text-accent-fg">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-85">
             Sesi Aktif ({parity === 'ALL' ? 'GJ+GP' : parity})
           </div>
           <div className="font-mono font-extrabold text-2xl mt-0.5">{filteredCourses.length}</div>
-          <div className="text-[11px] font-semibold text-ink/75">
+          <div className="text-[11px] font-semibold opacity-85">
             sesi/minggu • {SEMESTER_TOTAL_WEEKS} mgg/sem
           </div>
         </div>
-        <div className="brutal-card-sm p-3.5 bg-blue-haze">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink/75">
+        <div className="brutal-card-sm p-3.5 bg-blue-haze text-accent-fg">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-85">
             Mata Kuliah Unik
           </div>
           <div className="font-mono font-extrabold text-2xl mt-0.5">{uniqueFilteredCodes}</div>
-          <div className="text-[11px] font-semibold text-ink/75">
+          <div className="text-[11px] font-semibold opacity-85">
             dari {totalProgramUniqueCodes} MK {programMeta.shortName}
           </div>
         </div>
-        <div className="brutal-card-sm p-3.5 bg-blue-breeze">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink/75">
+        <div className="brutal-card-sm p-3.5 bg-blue-breeze text-accent-fg">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-85">
             Event Bulan Ini
           </div>
           <div className="font-mono font-extrabold text-2xl mt-0.5">{monthEventsCount}</div>
-          <div className="text-[11px] font-semibold text-ink/75">Sidang TA / UTS / Seminar</div>
+          <div className="text-[11px] font-semibold opacity-85">Sidang TA / UTS / Seminar</div>
         </div>
         <button
           type="button"
           onClick={onGoToScheduler}
           className={`brutal-card-sm p-3.5 text-left transition-transform hover:-translate-y-0.5 ${
-            conflictSummary.count === 0 ? 'bg-white' : 'bg-poppy-flame text-white'
+            conflictSummary.count === 0 ? 'bg-surface text-fg' : 'bg-poppy-flame text-white'
           }`}
         >
           <div className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-80">
@@ -423,7 +422,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
             {conflictSummary.count === 0 ? (
-              <CheckCircle2 className="w-6 h-6 text-emerald-700" />
+              <CheckCircle2 className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <AlertTriangle className="w-6 h-6 text-white" />
             )}
@@ -438,11 +437,11 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
       </div>
 
       {/* Slicer Panel */}
-      <div className="brutal-card p-4 space-y-3.5 bg-white">
+      <div className="brutal-card p-4 space-y-3.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Semester Parity */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-neutral-600 mr-1">
+            <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-fg-muted mr-1">
               <Filter className="w-3.5 h-3.5" />
               Periode:
             </span>
@@ -460,7 +459,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                 className={`px-3 py-1.5 rounded-xl border-2 border-ink text-xs font-bold transition-all cursor-pointer ${
                   parity === opt.id
                     ? 'bg-ink text-white shadow-brutal-sm'
-                    : 'bg-canvas text-ink hover:bg-neutral-100'
+                    : 'bg-surface-subtle text-fg hover:bg-soft-cloud'
                 }`}
               >
                 {opt.label}
@@ -500,9 +499,9 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
               </select>
             )}
             <div className="relative sm:w-[210px]">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
               <input
-                className="brutal-input pl-8 py-1.5 text-xs"
+                className="brutal-input pl-9 py-1.5 text-xs"
                 placeholder="Cari kode / matkul / dosen..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -512,8 +511,8 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
         </div>
 
         {/* Year Slicer Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t-2 border-dashed border-neutral-200">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 mr-1">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t-2 border-dashed border-neutral-200 dark:border-white/15">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-fg-muted mr-1">
             Slicer Tahun:
           </span>
           <button
@@ -538,14 +537,14 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                 key={yr}
                 type="button"
                 onClick={() => toggleYear(yr)}
-                style={{ backgroundColor: active ? meta.hex : '#ffffff' }}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-ink text-xs font-bold transition-all cursor-pointer ${
-                  active ? 'shadow-brutal-sm ring-2 ring-ink' : 'hover:opacity-90'
+                  active
+                    ? `${meta.bgClass} text-accent-fg shadow-brutal-sm ring-2 ring-ink dark:ring-white/60`
+                    : 'bg-white text-ink hover:bg-neutral-100'
                 }`}
               >
                 <span
-                  className="w-2.5 h-2.5 rounded-full border border-ink"
-                  style={{ backgroundColor: meta.hex }}
+                  className={`w-2.5 h-2.5 rounded-full border border-ink ${meta.bgClass}`}
                 />
                 {meta.label}
               </button>
@@ -553,7 +552,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
           })}
         </div>
         {/* 16-Week Term Timeline Strip */}
-        <div className="pt-2.5 border-t-2 border-dashed border-neutral-200 space-y-2.5">
+        <div className="pt-2.5 border-t-2 border-dashed border-neutral-200 dark:border-white/15 space-y-2.5">
           {parity === 'GANJIL' || parity === 'GENAP' ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -561,7 +560,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                   <span className="brutal-badge bg-ink text-white text-[10px]">
                     {state.academicTerms[parity].label} • {SEMESTER_TOTAL_WEEKS} Minggu
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-neutral-700">
+                  <span className="font-mono text-[11px] font-bold text-fg-muted">
                     {formatTermDateRangeId(state.academicTerms[parity])}
                   </span>
                   {todayWeekInfo && todayWeekInfo.parity === parity && (
@@ -570,7 +569,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     </span>
                   )}
                 </div>
-                <label className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-neutral-700">
+                <label className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-fg-muted">
                   <span>Mulai W1:</span>
                   <input
                     type="date"
@@ -599,13 +598,13 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     {
                       half: 'W1_W8' as const,
                       title: 'Paruh 1 • Dosen 1 (W1–W8)',
-                      boxClass: 'bg-blue-haze/45',
+                      boxClass: 'bg-blue-haze/45 dark:bg-blue-haze/35',
                       weeks: activeTermWeeks.slice(0, 8),
                     },
                     {
                       half: 'W9_W16' as const,
                       title: 'Paruh 2 • Dosen 2 (W9–W16)',
-                      boxClass: 'bg-sage-mist/55',
+                      boxClass: 'bg-sage-mist/55 dark:bg-sage-mist/35',
                       weeks: activeTermWeeks.slice(8, 16),
                     },
                   ] as const
@@ -614,7 +613,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     key={group.half}
                     className={`${group.boxClass} border-2 border-ink rounded-xl p-2 space-y-1.5`}
                   >
-                    <div className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink/85 flex items-center justify-between gap-2">
+                    <div className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-fg/90 flex items-center justify-between gap-2">
                       <span>{group.title}</span>
                       <span className="text-[9.5px] font-semibold">
                         {formatShortDateId(group.weeks[0].weekStartDate)} –{' '}
@@ -639,7 +638,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                                 ? 'bg-sunset-pop text-ink ring-2 ring-ink shadow-[1px_1px_0px_#111]'
                                 : inViewedMonth
                                   ? 'bg-ink text-white'
-                                  : 'bg-white text-ink hover:bg-spring-field'
+                                  : 'bg-white text-ink hover:bg-spring-field hover:text-accent-fg'
                             }`}
                           >
                             <div>W{wk.weekNumber}</div>
@@ -658,7 +657,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
             </>
           ) : (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-fg-muted">
                 Rentang 16 Minggu:
               </span>
               {(['GANJIL', 'GENAP'] as const).map((p) => (
@@ -667,14 +666,16 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                   type="button"
                   onClick={() => jumpToIsoMonth(state.academicTerms[p].startDate)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-ink font-mono text-[11px] font-bold cursor-pointer hover:shadow-brutal-sm ${
-                    p === 'GANJIL' ? 'bg-blue-haze' : 'bg-sage-mist'
+                    p === 'GANJIL'
+                      ? 'bg-blue-haze text-accent-fg'
+                      : 'bg-sage-mist text-accent-fg'
                   }`}
                 >
                   <span>{state.academicTerms[p].label}:</span>
                   <span>{formatTermDateRangeId(state.academicTerms[p])}</span>
                 </button>
               ))}
-              <span className="text-[11px] font-serif italic text-neutral-500">
+              <span className="text-[11px] font-serif italic text-fg-muted">
                 Di luar rentang 16 minggu, kuliah rutin otomatis non-aktif.
               </span>
             </div>
@@ -683,7 +684,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
       </div>
 
       {/* Calendar Card */}
-      <div className="brutal-card overflow-hidden bg-white">
+      <div className="brutal-card overflow-hidden">
         {/* Month Navigation Bar */}
         <div className="bg-ink text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -726,12 +727,12 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
         <div className="overflow-x-auto">
           <div className="min-w-[720px]">
             {/* Weekday Headers */}
-            <div className="grid grid-cols-7 border-b-2 border-ink bg-canvas">
+            <div className="grid grid-cols-7 border-b-2 border-ink bg-surface-subtle">
               {WEEKDAY_HEADERS.map((wd, idx) => (
                 <div
                   key={wd}
                   className={`py-2 text-center font-mono text-xs font-extrabold uppercase tracking-wider border-r last:border-r-0 border-ink ${
-                    idx === 6 ? 'text-poppy-flame' : 'text-ink'
+                    idx === 6 ? 'text-poppy-flame dark:text-rose-400' : 'text-fg'
                   }`}
                 >
                   {wd}
@@ -763,15 +764,15 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     onClick={() =>
                       setSelectedDate({ dateStr: cell.dateKey, dayName: cell.dayName })
                     }
-                    className={`min-h-[118px] p-2 border-r border-b border-ink text-left flex flex-col gap-1 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cool-indigo ${
+                    className={`min-h-[118px] p-2 border-r border-b border-ink text-left flex flex-col gap-1 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cool-indigo dark:focus:ring-sunset-pop ${
                       cell.inMonth
                         ? !weekInfo
-                          ? 'bg-neutral-100/75 hover:bg-neutral-200/60'
+                          ? 'bg-neutral-100/75 hover:bg-neutral-200/60 dark:bg-[#312015] dark:hover:bg-[#3c271a]'
                           : cell.dayName === 'Minggu'
-                            ? 'bg-neutral-50/90 hover:bg-neutral-100'
-                            : 'bg-white hover:bg-soft-cloud'
-                        : 'bg-neutral-100/80 opacity-45 hover:opacity-75'
-                    } ${isToday ? 'ring-2 ring-inset ring-sunset-pop bg-orange-50/40' : ''}`}
+                            ? 'bg-neutral-50/90 hover:bg-neutral-100 dark:bg-[#3a2619] dark:hover:bg-[#472f20]'
+                            : 'bg-white hover:bg-soft-cloud dark:bg-surface dark:hover:bg-soft-cloud'
+                        : 'bg-neutral-100/80 dark:bg-[#2a1b12] opacity-45 hover:opacity-75'
+                    } ${isToday ? 'ring-2 ring-inset ring-sunset-pop bg-orange-50/40 dark:bg-sunset-pop/15' : ''}`}
                   >
                     {/* Date number & Week badge */}
                     <div className="flex items-center justify-between gap-1 w-full">
@@ -781,10 +782,10 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                             isToday
                               ? 'bg-sunset-pop text-ink border-2 border-ink'
                               : cell.dayName === 'Minggu'
-                                ? 'text-poppy-flame'
+                                ? 'text-poppy-flame dark:text-rose-400'
                                 : !weekInfo
-                                  ? 'text-neutral-400'
-                                  : 'text-ink'
+                                  ? 'text-neutral-400 dark:text-fg-muted/70'
+                                  : 'text-fg'
                           }`}
                         >
                           {cell.date.getDate()}
@@ -797,8 +798,8 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                                 : weekInfo.isUasWeek
                                   ? 'bg-cool-indigo text-white'
                                   : weekInfo.half === 'W1_W8'
-                                    ? 'bg-blue-haze text-ink'
-                                    : 'bg-sage-mist text-ink'
+                                    ? 'bg-blue-haze text-accent-fg'
+                                    : 'bg-sage-mist text-accent-fg'
                             }`}
                             title={`${weekInfo.termLabel} — Minggu ${weekInfo.weekNumber}/${SEMESTER_TOTAL_WEEKS} (${weekInfo.half === 'W1_W8' ? 'Paruh 1: Dosen 1' : 'Paruh 2: Dosen 2'})`}
                           >
@@ -809,7 +810,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                         )}
                       </div>
                       {dayCourses.length > 0 && isDetailedMode && (
-                        <span className="font-mono text-[10px] font-bold text-neutral-500 shrink-0">
+                        <span className="font-mono text-[10px] font-bold text-fg-muted shrink-0">
                           {dayCourses.length} sesi
                         </span>
                       )}
@@ -830,7 +831,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                       );
                     })}
                     {dayEvents.length > 2 && (
-                      <span className="text-[10px] font-mono font-bold text-poppy-flame">
+                      <span className="text-[10px] font-mono font-bold text-poppy-flame dark:text-rose-300">
                         +{dayEvents.length - 2} event
                       </span>
                     )}
@@ -838,7 +839,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     {/* Routine Courses: Summary Mode vs Detailed Slicer Mode */}
                     {dayCourses.length > 0 && !isDetailedMode && (
                       <div className="mt-auto pt-1 space-y-1 w-full">
-                        <div className="inline-flex items-center gap-1 bg-canvas border-2 border-ink rounded-lg px-2 py-0.5 font-mono text-[11px] font-extrabold shadow-[1px_1px_0px_#111]">
+                        <div className="inline-flex items-center gap-1 bg-canvas dark:bg-white text-ink border-2 border-ink rounded-lg px-2 py-0.5 font-mono text-[11px] font-extrabold shadow-[1px_1px_0px_#111]">
                           {dayCourses.length} Matkul
                         </div>
                         <div className="flex flex-wrap gap-1">
@@ -847,8 +848,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                               yearCounts[yr] > 0 && (
                                 <span
                                   key={yr}
-                                  style={{ backgroundColor: YEAR_META[yr].hex }}
-                                  className="inline-flex items-center gap-0.5 px-1.5 py-[1px] rounded border border-ink font-mono text-[9px] font-bold"
+                                  className={`inline-flex items-center gap-0.5 px-1.5 py-[1px] rounded border border-ink font-mono text-[9px] font-bold ${YEAR_META[yr].bgClass} text-accent-fg`}
                                   title={`${YEAR_META[yr].label}: ${yearCounts[yr]} sesi`}
                                 >
                                   T{yr}:{yearCounts[yr]}
@@ -868,8 +868,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                           return (
                             <div
                               key={c.id}
-                              style={{ backgroundColor: YEAR_META[c.year].hex }}
-                              className="w-full px-1.5 py-0.5 rounded-md border border-ink text-[10px] leading-tight truncate"
+                              className={`w-full px-1.5 py-0.5 rounded-md border border-ink text-[10px] leading-tight truncate ${YEAR_META[c.year].bgClass} text-accent-fg`}
                               title={`${startStr} ${c.courseCode} ${c.name} (${c.classLabel}) • ${c.room} • Dosen W${weekInfo.weekNumber}: ${activeLec}`}
                             >
                               <span className="font-mono font-bold mr-1">{startStr}</span>
@@ -878,7 +877,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                           );
                         })}
                         {dayCourses.length > 3 && (
-                          <span className="font-mono text-[10px] font-extrabold text-cool-indigo px-1">
+                          <span className="font-mono text-[10px] font-extrabold text-cool-indigo dark:text-sky-300 px-1">
                             +{dayCourses.length - 3} lainnya
                           </span>
                         )}
@@ -886,7 +885,7 @@ export const MasterCalendarPage: React.FC<MasterCalendarPageProps> = ({
                     )}
 
                     {dayCourses.length === 0 && dayEvents.length === 0 && cell.inMonth && (
-                      <span className="mt-auto font-mono text-[9.5px] text-neutral-400">
+                      <span className="mt-auto font-mono text-[9.5px] text-neutral-400 dark:text-fg-muted/75">
                         {!weekInfo
                           ? 'Di luar 16 mgg'
                           : cell.dayName === 'Minggu'

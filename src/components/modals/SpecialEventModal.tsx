@@ -67,8 +67,8 @@ export const SpecialEventModal: React.FC<SpecialEventModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/55">
-      <div className="brutal-card w-full max-w-lg overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+      <div className="brutal-card animate-modal-pop w-full max-w-lg overflow-hidden">
         <div className="bg-poppy-flame text-white px-5 py-4 border-b-2 border-ink flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CalendarPlus className="w-5 h-5" />
@@ -84,7 +84,7 @@ export const SpecialEventModal: React.FC<SpecialEventModalProps> = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 bg-canvas">
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 bg-surface text-fg">
           <div>
             <label className="block text-xs font-bold mb-1">Judul Event *</label>
             <input
@@ -197,7 +197,7 @@ export const SpecialEventModal: React.FC<SpecialEventModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="brutal-btn bg-white px-4 py-2 text-sm"
+              className="brutal-btn bg-white text-ink px-4 py-2 text-sm"
             >
               Batal
             </button>

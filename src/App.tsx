@@ -6,14 +6,38 @@ import { CheckoutReceiptPage } from './pages/CheckoutReceiptPage';
 import { GraphSchedulerPage } from './pages/GraphSchedulerPage';
 import { MasterCalendarPage } from './pages/MasterCalendarPage';
 import { ScheduleProvider, useScheduleStore } from './store/useScheduleStore';
-import type { AppTab, StudyProgram } from './types/schedule';
+import type { AppTab, SchedulerMode, StudyProgram } from './types/schedule';
 import { PROGRAM_META } from './utils/constants';
 
 const PROGRAM_STORAGE_KEY = 'grafkuliah_active_program';
 const PROGRAM_PROMPTED_SESSION_KEY = 'grafkuliah_program_prompted';
+const THEME_STORAGE_KEY = 'grafkuliah_theme';
+
+export type ThemeMode = 'light' | 'dark';
 
 const GrafKuliahApp: React.FC = () => {
   const { state, updateReceiptSettings, notify } = useScheduleStore();
+
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback((next?: ThemeMode) => {
+    setTheme((prev) => next ?? (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const [activeProgram, setActiveProgram] = useState<StudyProgram>(() => {
     try {
@@ -34,7 +58,7 @@ const GrafKuliahApp: React.FC = () => {
 
   const [programChooserOpen, setProgramChooserOpen] = useState<boolean>(() => !hasPrompted);
   const [activeTab, setActiveTab] = useState<AppTab>('calendar');
-  const [schedulerMode, setSchedulerMode] = useState<'master' | 'student'>('master');
+  const [schedulerMode, setSchedulerMode] = useState<SchedulerMode>('master');
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const [courseManagerOpen, setCourseManagerOpen] = useState(false);
 
@@ -91,11 +115,20 @@ const GrafKuliahApp: React.FC = () => {
     [activeProgram, notify, state.receiptSettings.facultyLine, state.receiptSettings.headerTitle, updateReceiptSettings]
   );
 
+  const handleSelectSchedulerMode = useCallback((mode: SchedulerMode) => {
+    setSchedulerMode(mode);
+    setActiveTab('scheduler');
+  }, []);
+
   return (
     <AppShell
       activeTab={activeTab}
+      schedulerMode={schedulerMode}
       activeProgram={activeProgram}
+      theme={theme}
+      onToggleTheme={handleToggleTheme}
       onSelectTab={setActiveTab}
+      onSelectSchedulerMode={handleSelectSchedulerMode}
       onSelectProgram={(p) => handleSelectProgram(p, false)}
       onOpenProgramChooser={() => setProgramChooserOpen(true)}
       onOpenCourseManager={() => setCourseManagerOpen(true)}
@@ -104,7 +137,7 @@ const GrafKuliahApp: React.FC = () => {
         <MasterCalendarPage
           activeProgram={activeProgram}
           onOpenCourseManager={() => setCourseManagerOpen(true)}
-          onGoToScheduler={() => setActiveTab('scheduler')}
+          onGoToScheduler={() => handleSelectSchedulerMode('master')}
         />
       )}
 
@@ -112,7 +145,6 @@ const GrafKuliahApp: React.FC = () => {
         <GraphSchedulerPage
           activeProgram={activeProgram}
           mode={schedulerMode}
-          onChangeMode={setSchedulerMode}
           selectedStudentId={selectedStudentId}
           onSelectStudent={setSelectedStudentId}
           onOpenCheckout={(studentId) => {

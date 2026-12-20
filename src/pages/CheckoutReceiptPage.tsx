@@ -277,7 +277,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
   if (!student) {
     return (
       <div className="brutal-card p-8 text-center space-y-3">
-        <p className="font-serif text-neutral-600">Belum ada data mahasiswa untuk dicetak.</p>
+        <p className="font-serif text-fg-muted">Belum ada data mahasiswa untuk dicetak.</p>
         <button
           type="button"
           onClick={onBackToScheduler}
@@ -300,7 +300,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
           <h1 className="font-sans font-black text-3xl sm:text-4xl tracking-tight leading-none">
             Checkout Receipt
           </h1>
-          <p className="font-serif text-sm text-neutral-600 mt-1.5">
+          <p className="font-serif text-sm text-fg-muted mt-1.5">
             Pilih gaya timetable bergaya zine/struk, sesuaikan catatan, lalu unduh langsung sebagai
             PNG tajam untuk dibagikan ke mahasiswa.
           </p>
@@ -338,7 +338,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
         {/* LEFT: Settings */}
         <div className="xl:col-span-5 space-y-4">
           {/* Student Picker */}
-          <div className="brutal-card p-4 bg-white space-y-2.5">
+          <div className="brutal-card p-4 space-y-2.5">
             <label className="block font-sans font-extrabold text-sm">
               Pilih Mahasiswa ({PROGRAM_META[activeProgram].shortName})
             </label>
@@ -358,9 +358,9 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
           </div>
 
           {/* 3 Receipt Styles */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex items-center gap-2">
-              <Palette className="w-4 h-4 text-cool-indigo" />
+              <Palette className="w-4 h-4 text-cool-indigo dark:text-sunset-pop" />
               <h2 className="font-sans font-extrabold text-sm">Gaya Timetable Receipt</h2>
             </div>
             <div className="space-y-2">
@@ -373,14 +373,14 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
                     onClick={() => handleSelectStyle(opt.id)}
                     className={`w-full text-left border-2 border-ink rounded-xl p-3 transition-all cursor-pointer ${
                       active
-                        ? 'bg-spring-field shadow-brutal-sm ring-2 ring-ink'
-                        : 'bg-canvas hover:bg-white'
+                        ? 'bg-spring-field text-accent-fg shadow-brutal-sm ring-2 ring-ink dark:ring-white/60'
+                        : 'bg-surface-subtle text-fg hover:bg-soft-cloud'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-sans font-extrabold text-sm">{opt.name}</span>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] font-bold bg-white border border-ink px-1.5 py-0.5 rounded">
+                        <span className="font-mono text-[10px] font-bold bg-white text-ink border border-ink px-1.5 py-0.5 rounded">
                           {opt.refTag}
                         </span>
                         <div className="flex -space-x-1">
@@ -394,7 +394,13 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
                         </div>
                       </div>
                     </div>
-                    <p className="font-serif text-[11px] text-neutral-700 mt-1">{opt.desc}</p>
+                    <p
+                      className={`font-serif text-[11px] mt-1 ${
+                        active ? 'opacity-90' : 'text-fg-muted'
+                      }`}
+                    >
+                      {opt.desc}
+                    </p>
                   </button>
                 );
               })}
@@ -402,9 +408,9 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
           </div>
 
           {/* Custom Copy */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-cool-indigo" />
+              <SlidersHorizontal className="w-4 h-4 text-cool-indigo dark:text-sunset-pop" />
               <h2 className="font-sans font-extrabold text-sm">Kustomisasi Teks Receipt</h2>
             </div>
 
@@ -455,7 +461,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
                         footerQuote: getNextDataQuote(settings.footerQuote),
                       })
                     }
-                    className="inline-flex items-center gap-1 font-mono text-[10px] font-bold bg-spring-field border border-ink rounded-lg px-2 py-0.5 hover:bg-sunset-pop transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] font-bold bg-spring-field text-accent-fg border border-ink rounded-lg px-2 py-0.5 hover:bg-sunset-pop hover:text-ink transition-colors cursor-pointer"
                   >
                     <Shuffle className="w-3 h-3" />
                     Acak Quote
@@ -505,7 +511,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
 
         {/* RIGHT: Export Bar + Preview Stage */}
         <div className="xl:col-span-7 space-y-4">
-          <div className="brutal-card p-3.5 bg-white flex flex-wrap items-center gap-2.5">
+          <div className="brutal-card p-3.5 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               disabled={exporting}
@@ -527,7 +533,7 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
             <button
               type="button"
               onClick={handleCopyWhatsApp}
-              className="brutal-btn bg-sage-mist text-ink px-4 py-2.5 text-xs sm:text-sm"
+              className="brutal-btn bg-sage-mist text-accent-fg px-4 py-2.5 text-xs sm:text-sm"
             >
               <MessageSquare className="w-4 h-4" />
               <Copy className="w-3.5 h-3.5 -ml-1" />
@@ -537,11 +543,9 @@ export const CheckoutReceiptPage: React.FC<CheckoutReceiptPageProps> = ({
 
           {/* Preview Canvas */}
           <div
-            className="brutal-card p-5 sm:p-8 flex justify-center overflow-x-auto"
+            className="brutal-card p-5 sm:p-8 flex justify-center overflow-x-auto bg-[#e5e7eb] dark:bg-[#352216]"
             style={{
-              backgroundColor: '#e5e7eb',
-              backgroundImage:
-                'radial-gradient(#9ca3af 1.2px, transparent 1.2px)',
+              backgroundImage: 'radial-gradient(var(--dot-color) 1.3px, transparent 1.3px)',
               backgroundSize: '18px 18px',
             }}
           >

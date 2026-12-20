@@ -7,28 +7,52 @@ import {
   AlertTriangle,
   Info,
   Menu,
+  Moon,
   Network,
   Receipt,
   RotateCcw,
   ShieldCheck,
+  Sun,
   Upload,
+  Users,
   X,
   XCircle,
 } from 'lucide-react';
 import { countCrossProgramConflicts } from '../../algorithms/graphModel';
 import { useScheduleStore } from '../../store/useScheduleStore';
-import type { AppTab, StudyProgram } from '../../types/schedule';
+import type { AppTab, SchedulerMode, StudyProgram } from '../../types/schedule';
 import { PROGRAM_META } from '../../utils/constants';
 
 interface AppShellProps {
   activeTab: AppTab;
+  schedulerMode: SchedulerMode;
   activeProgram: StudyProgram;
+  theme: 'light' | 'dark';
+  onToggleTheme: (next?: 'light' | 'dark') => void;
   onSelectTab: (tab: AppTab) => void;
+  onSelectSchedulerMode: (mode: SchedulerMode) => void;
   onSelectProgram: (program: StudyProgram) => void;
   onOpenProgramChooser: () => void;
   onOpenCourseManager: () => void;
   children: React.ReactNode;
 }
+
+const SCHEDULER_SUB_ITEMS: Array<{
+  id: SchedulerMode;
+  label: string;
+  icon: React.ReactNode;
+}> = [
+  {
+    id: 'master',
+    label: 'Jadwal Master',
+    icon: <Network className="w-3.5 h-3.5" strokeWidth={2.4} />,
+  },
+  {
+    id: 'student',
+    label: 'Mode Mahasiswa',
+    icon: <Users className="w-3.5 h-3.5" strokeWidth={2.4} />,
+  },
+];
 
 const NAV_ITEMS: Array<{ id: AppTab; label: string; sub: string; icon: React.ReactNode }> = [
   {
@@ -53,8 +77,12 @@ const NAV_ITEMS: Array<{ id: AppTab; label: string; sub: string; icon: React.Rea
 
 export const AppShell: React.FC<AppShellProps> = ({
   activeTab,
+  schedulerMode,
   activeProgram,
+  theme,
+  onToggleTheme,
   onSelectTab,
+  onSelectSchedulerMode,
   onSelectProgram,
   onOpenProgramChooser,
   onOpenCourseManager,
@@ -124,7 +152,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-sunset-pop border-2 border-ink rounded-[26px] shadow-brutal-lg p-4 text-ink">
+    <div className="flex flex-col h-full overflow-y-auto bg-sunset-pop border-2 border-ink rounded-[26px] shadow-brutal-lg p-4 text-ink">
       {/* Brand Badge — inspired by reference 2 */}
       <div className="mb-3.5">
         <button
@@ -158,7 +186,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 setMobileOpen(false);
               }}
               className={`py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer truncate ${
-                active ? 'bg-ink text-white' : 'text-ink hover:bg-canvas'
+                active ? 'bg-ink text-white' : 'text-ink hover:bg-neutral-100'
               }`}
             >
               {PROGRAM_META[prog].shortName}
@@ -168,64 +196,104 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       {/* Main Navigation */}
-      <nav className="flex flex-col gap-2.5" aria-label="Navigasi utama">
+      <nav className="flex flex-col gap-2" aria-label="Navigasi utama">
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                onSelectTab(item.id);
-                setMobileOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl border-2 border-ink text-left transition-all duration-100 cursor-pointer ${
-                isActive
-                  ? 'bg-ink text-white shadow-brutal-sm translate-x-[1px] translate-y-[1px]'
-                  : 'bg-white text-ink shadow-brutal-md hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal'
-              }`}
-            >
-              <span className="shrink-0">{item.icon}</span>
-              <span className="min-w-0">
-                <span className="block font-sans font-bold text-sm leading-tight">
-                  {item.label}
+            <div key={item.id} className="flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectTab(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border-2 border-ink text-left transition-all duration-100 cursor-pointer ${
+                  isActive
+                    ? 'bg-ink text-white shadow-brutal-sm translate-x-[1px] translate-y-[1px]'
+                    : 'bg-white text-ink shadow-brutal-md hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal'
+                }`}
+              >
+                <span className="shrink-0">{item.icon}</span>
+                <span className="min-w-0">
+                  <span className="block font-sans font-bold text-sm leading-tight">
+                    {item.label}
+                  </span>
+                  <span
+                    className={`block text-[11px] leading-tight mt-0.5 truncate ${
+                      isActive ? 'text-neutral-300' : 'text-neutral-500'
+                    }`}
+                  >
+                    {item.sub}
+                  </span>
                 </span>
-                <span
-                  className={`block text-[11px] leading-tight mt-0.5 truncate ${
-                    isActive ? 'text-neutral-300' : 'text-neutral-500'
-                  }`}
+              </button>
+
+              {item.id === 'scheduler' && (
+                <div
+                  className="ml-3.5 pl-2.5 border-l-2 border-ink/75 flex flex-col gap-1.5"
+                  role="group"
+                  aria-label="Mode Graph Scheduler"
                 >
-                  {item.sub}
-                </span>
-              </span>
-            </button>
+                  {SCHEDULER_SUB_ITEMS.map((sub) => {
+                    const isSubActive = activeTab === 'scheduler' && schedulerMode === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectSchedulerMode(sub.id);
+                          setMobileOpen(false);
+                        }}
+                        aria-current={isSubActive ? 'page' : undefined}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border-2 border-ink text-left text-xs font-extrabold transition-all duration-100 cursor-pointer ${
+                          isSubActive
+                            ? 'bg-ink text-white shadow-[2px_2px_0px_#111] translate-x-[1px]'
+                            : 'bg-white/95 text-ink shadow-brutal-sm hover:bg-white hover:-translate-x-[1px] hover:-translate-y-[1px]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          <span className="shrink-0">{sub.icon}</span>
+                          <span>{sub.label}</span>
+                        </span>
+                        {isSubActive && (
+                          <span
+                            className="w-2 h-2 rounded-full bg-sunset-pop shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           );
         })}
       </nav>
 
       {/* Live Local Stats Pill */}
-      <div className="mt-4 bg-soft-cloud/95 border-2 border-ink rounded-2xl px-3 py-2.5 shadow-brutal-sm space-y-2">
+      <div className="mt-3.5 bg-white/95 border-2 border-ink rounded-2xl px-3 py-2 shadow-brutal-sm space-y-1.5 text-ink">
         <div className="flex items-center justify-between font-mono text-[9.5px] font-bold uppercase tracking-wider text-neutral-600">
           <span>{PROGRAM_META[activeProgram].shortName}</span>
           <span>Dept: {state.courses.length} sesi</span>
         </div>
         <div className="grid grid-cols-3 gap-1.5 text-center">
-          <div className="bg-sage-mist border border-ink rounded-lg py-1">
+          <div className="bg-sage-mist text-accent-fg border border-ink rounded-lg py-1">
             <div className="font-mono font-bold text-sm leading-none">{uniqueCourseCount}</div>
             <div className="text-[10px] font-semibold mt-0.5">MK</div>
           </div>
-          <div className="bg-blue-haze border border-ink rounded-lg py-1">
+          <div className="bg-blue-haze text-accent-fg border border-ink rounded-lg py-1">
             <div className="font-mono font-bold text-sm leading-none">{programCourses.length}</div>
             <div className="text-[10px] font-semibold mt-0.5">Sesi</div>
           </div>
-          <div className="bg-spring-field border border-ink rounded-lg py-1">
+          <div className="bg-spring-field text-accent-fg border border-ink rounded-lg py-1">
             <div className="font-mono font-bold text-sm leading-none">{programStudentCount}</div>
             <div className="text-[10px] font-semibold mt-0.5">Mhs</div>
           </div>
         </div>
         <div
           className={`flex items-center justify-center gap-1 rounded-lg border border-ink px-2 py-1 font-mono text-[9.5px] font-extrabold ${
-            crossConflicts.total === 0 ? 'bg-sage-mist text-ink' : 'bg-poppy-flame text-white'
+            crossConflicts.total === 0 ? 'bg-sage-mist text-accent-fg' : 'bg-poppy-flame text-white'
           }`}
           title="Status bentrok dosen & ruang antara S1 Statistika dan S1 Sains Data"
         >
@@ -238,8 +306,38 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </div>
 
+      {/* Theme Mode Switcher (Light / Dark Ref 2 Palette) */}
+      <div
+        className="mt-3 bg-white/95 border-2 border-ink rounded-2xl p-1 shadow-brutal-sm grid grid-cols-2 gap-1"
+        role="group"
+        aria-label="Pilih tema warna"
+      >
+        <button
+          type="button"
+          onClick={() => onToggleTheme('light')}
+          aria-pressed={theme === 'light'}
+          className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer ${
+            theme === 'light' ? 'bg-ink text-white' : 'text-ink hover:bg-neutral-100'
+          }`}
+        >
+          <Sun className="w-3.5 h-3.5" strokeWidth={2.4} />
+          Terang
+        </button>
+        <button
+          type="button"
+          onClick={() => onToggleTheme('dark')}
+          aria-pressed={theme === 'dark'}
+          className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer ${
+            theme === 'dark' ? 'bg-ink text-white' : 'text-ink hover:bg-neutral-100'
+          }`}
+        >
+          <Moon className="w-3.5 h-3.5" strokeWidth={2.4} />
+          Gelap
+        </button>
+      </div>
+
       {/* Bottom Utility Actions */}
-      <div className="mt-auto pt-5 flex flex-col gap-2">
+      <div className="mt-auto pt-4 flex flex-col gap-2">
         <button
           type="button"
           onClick={() => {
@@ -298,11 +396,24 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Mobile Header */}
-      <header className="lg:hidden sticky top-0 z-30 bg-sunset-pop border-b-2 border-ink px-4 py-3 flex items-center justify-between shadow-brutal-sm">
+      <header className="lg:hidden sticky top-0 z-30 bg-sunset-pop border-b-2 border-ink px-4 py-3 flex items-center justify-between shadow-brutal-sm text-ink">
         <div className="bg-white border-2 border-ink rounded-xl px-3 py-1 shadow-brutal-sm -rotate-1">
-          <span className="font-sans font-black text-lg tracking-tight">GrafKuliah</span>
+          <span className="font-sans font-black text-lg tracking-tight text-ink">GrafKuliah</span>
         </div>
         <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onToggleTheme()}
+            aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+            title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+            className="brutal-btn bg-white text-ink p-2 rounded-xl"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4" strokeWidth={2.5} />
+            ) : (
+              <Moon className="w-4 h-4" strokeWidth={2.5} />
+            )}
+          </button>
           <button
             type="button"
             onClick={onOpenProgramChooser}
@@ -334,7 +445,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Tutup menu"
-              className="absolute top-6 right-6 z-20 brutal-btn bg-white p-1.5 rounded-xl"
+              className="absolute top-6 right-6 z-20 brutal-btn bg-white text-ink p-1.5 rounded-xl"
             >
               <X className="w-4 h-4" />
             </button>
@@ -355,15 +466,15 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Reset Confirmation Modal */}
       {confirmReset && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50">
-          <div className="brutal-card max-w-md w-full p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+          <div className="brutal-card animate-modal-pop max-w-md w-full p-6">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-poppy-flame text-white border-2 border-ink shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="font-sans font-extrabold text-lg">Reset Data Default?</h3>
-                <p className="font-serif text-sm text-neutral-600 mt-1">
+                <p className="font-serif text-sm text-fg-muted mt-1">
                   Seluruh perubahan katalog mata kuliah (Statistika &amp; Sains Data), data
                   mahasiswa, dan event khusus akan dikembalikan ke dataset awal Departemen
                   Statistika ITS 2023–2028 (jadwal DSATUR bebas bentrok lintas prodi).
@@ -374,7 +485,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="brutal-btn bg-white px-4 py-2 text-sm"
+                className="brutal-btn bg-white text-ink px-4 py-2 text-sm"
               >
                 Batal
               </button>
@@ -397,12 +508,12 @@ export const AppShell: React.FC<AppShellProps> = ({
             role="status"
             className={`flex items-start gap-2.5 border-2 border-ink rounded-2xl shadow-brutal px-4 py-3 text-sm font-semibold ${
               toast.tone === 'success'
-                ? 'bg-sage-mist text-ink'
+                ? 'bg-sage-mist text-accent-fg'
                 : toast.tone === 'warning'
-                  ? 'bg-spring-field text-ink'
+                  ? 'bg-spring-field text-accent-fg'
                   : toast.tone === 'error'
                     ? 'bg-poppy-flame text-white'
-                    : 'bg-blue-haze text-ink'
+                    : 'bg-blue-haze text-accent-fg'
             }`}
           >
             <span className="mt-0.5 shrink-0">

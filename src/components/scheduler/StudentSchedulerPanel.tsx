@@ -596,21 +596,21 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
   };
 
   const newStudentModal = newStuOpen ? (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/55">
-      <div className="brutal-card w-full max-w-md overflow-hidden">
-        <div className="bg-sunset-pop border-b-2 border-ink px-5 py-3.5 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+      <div className="brutal-card animate-modal-pop w-full max-w-md overflow-hidden">
+        <div className="bg-sunset-pop text-ink border-b-2 border-ink px-5 py-3.5 flex items-center justify-between">
           <h3 className="font-sans font-extrabold text-base">
             Tambah Mahasiswa ({programMeta.shortName})
           </h3>
           <button
             type="button"
             onClick={() => setNewStuOpen(false)}
-            className="brutal-btn bg-white p-1"
+            className="brutal-btn bg-white text-ink p-1"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <form onSubmit={handleCreateStudent} className="p-5 space-y-3 bg-canvas">
+        <form onSubmit={handleCreateStudent} className="p-5 space-y-3 bg-surface text-fg">
           <div>
             <label className="block text-xs font-bold mb-1">Nama Lengkap *</label>
             <input
@@ -670,7 +670,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             const previewTarget = getTargetSemester(newStuForm.currentSemester);
             const previewParity = getSemesterParity(previewTarget);
             return (
-              <div className="text-[11px] font-mono bg-white border border-ink rounded-lg p-2.5 space-y-1">
+              <div className="text-[11px] font-mono bg-surface-subtle text-fg border border-ink rounded-lg p-2.5 space-y-1">
                 <div>
                   Target assign:{' '}
                   <strong>
@@ -689,7 +689,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             <button
               type="button"
               onClick={() => setNewStuOpen(false)}
-              className="brutal-btn bg-white px-4 py-2 text-xs"
+              className="brutal-btn bg-white text-ink px-4 py-2 text-xs"
             >
               Batal
             </button>
@@ -709,7 +709,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
     return (
       <>
         <div className="brutal-card p-8 text-center space-y-3">
-          <p className="font-serif text-neutral-600">
+          <p className="font-serif text-fg-muted">
             Belum ada data mahasiswa tersimpan untuk {programMeta.name}.
           </p>
           <button
@@ -729,10 +729,10 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
   return (
     <div className="space-y-4">
       {/* Student Selector Strip + Pemisah Periode Ganjil / Genap */}
-      <div className="brutal-card p-3.5 bg-white space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-neutral-200">
+      <div className="brutal-card p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-neutral-200 dark:border-white/15">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 mr-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-fg-muted mr-1">
               Periode Assign:
             </span>
             {(
@@ -749,11 +749,11 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 className={`px-2.5 py-1 rounded-lg border-2 border-ink text-[11px] font-extrabold cursor-pointer transition-all ${
                   studentParityFilter === tab.id
                     ? tab.id === 'GENAP'
-                      ? 'bg-sage-mist text-ink shadow-[1px_1px_0px_#111]'
+                      ? 'bg-sage-mist text-accent-fg shadow-[1px_1px_0px_#111]'
                       : tab.id === 'GANJIL'
-                        ? 'bg-blue-haze text-ink shadow-[1px_1px_0px_#111]'
+                        ? 'bg-blue-haze text-accent-fg shadow-[1px_1px_0px_#111]'
                         : 'bg-ink text-white shadow-[1px_1px_0px_#111]'
-                    : 'bg-canvas text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-surface-subtle text-fg hover:bg-soft-cloud'
                 }`}
               >
                 {tab.label}
@@ -787,7 +787,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 mr-1">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-fg-muted mr-1">
             Mahasiswa:
           </span>
           {(visibleStudents.length > 0 ? visibleStudents : programStudents).map((stu) => {
@@ -801,18 +801,20 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 type="button"
                 onClick={() => onSelectStudent(stu.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-ink text-xs font-bold cursor-pointer transition-all ${
-                  active ? 'bg-ink text-white shadow-brutal-sm' : 'bg-canvas text-ink hover:bg-neutral-100'
+                  active
+                    ? 'bg-ink text-white shadow-brutal-sm'
+                    : 'bg-surface-subtle text-fg hover:bg-soft-cloud'
                 }`}
               >
                 <span>{stu.name}</span>
-                <span className={`font-mono text-[10px] ${active ? 'text-sunset-pop' : 'text-neutral-600'}`}>
+                <span className={`font-mono text-[10px] ${active ? 'text-sunset-pop' : 'text-fg-muted'}`}>
                   {fromTag}→S{stu.targetSemester}
                 </span>
                 <span
                   className={`font-mono text-[8.5px] font-extrabold px-1 py-[1px] rounded border border-ink ${
                     stuParity === 'GANJIL'
-                      ? 'bg-blue-haze text-ink'
-                      : 'bg-sage-mist text-ink'
+                      ? 'bg-blue-haze text-accent-fg'
+                      : 'bg-sage-mist text-accent-fg'
                   }`}
                 >
                   {stuParity === 'GANJIL' ? 'GJ' : 'GP'}
@@ -827,7 +829,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             );
           })}
           {visibleStudents.length === 0 && (
-            <span className="text-[11px] font-serif italic text-neutral-500">
+            <span className="text-[11px] font-serif italic text-fg-muted">
               Belum ada mahasiswa untuk periode {getSemesterParityLabel(studentParityFilter as ActiveSemesterParity)} (menampilkan semua).
             </span>
           )}
@@ -839,12 +841,11 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
         {/* LEFT COLUMN: Profile + Retake + Assigned */}
         <div className="xl:col-span-5 space-y-4">
           {/* Profile Card */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex items-center justify-between border-b-2 border-ink pb-2">
               <h2 className="font-sans font-extrabold text-base">Profil & Kuota IPS</h2>
               <span
-                className="brutal-badge text-[10px]"
-                style={{ backgroundColor: YEAR_META[activeStudent.year].hex }}
+                className={`brutal-badge text-[10px] ${YEAR_META[activeStudent.year].bgClass} text-accent-fg`}
               >
                 {YEAR_META[activeStudent.year].label}
               </span>
@@ -878,7 +879,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           currentSemester: (activeStudent.currentSemester + 1) as CompletedSemester,
                         })
                       }
-                      className="font-mono text-[9.5px] font-extrabold text-cool-indigo underline cursor-pointer"
+                      className="font-mono text-[9.5px] font-extrabold text-cool-indigo dark:text-sunset-pop underline cursor-pointer"
                       title="Majukan semester saat ini ke semester berikutnya"
                     >
                       Naik Sem →
@@ -904,11 +905,13 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               </div>
               <div
                 className={`sm:col-span-2 border-2 border-ink rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs ${
-                  targetParity === 'GANJIL' ? 'bg-blue-haze/75' : 'bg-sage-mist/80'
+                  targetParity === 'GANJIL'
+                    ? 'bg-blue-haze/80 text-accent-fg'
+                    : 'bg-sage-mist/85 text-accent-fg'
                 }`}
               >
                 <div className="flex flex-wrap items-center gap-1.5 font-bold">
-                  <span className="font-mono text-[11px] bg-white border border-ink px-1.5 py-0.5 rounded">
+                  <span className="font-mono text-[11px] bg-white text-ink border border-ink px-1.5 py-0.5 rounded">
                     {formatCurrentSemesterShort(activeStudent.currentSemester)}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -921,7 +924,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                     {targetParity} • {SEMESTER_TOTAL_WEEKS} MGG
                   </span>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-ink/80">
+                <span className="font-mono text-[10px] font-semibold opacity-90">
                   {targetTerm.label} ({formatTermDateRangeId(targetTerm)})
                 </span>
               </div>
@@ -934,7 +937,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         key={preset}
                         type="button"
                         onClick={() => patchStudent({ ips: preset })}
-                        className="font-mono text-[10px] font-bold px-1.5 py-0.5 border border-ink rounded bg-canvas hover:bg-blue-haze cursor-pointer"
+                        className="font-mono text-[10px] font-bold px-1.5 py-0.5 border border-ink rounded bg-surface-subtle text-fg hover:bg-blue-haze hover:text-accent-fg cursor-pointer"
                       >
                         {preset.toFixed(2)}
                       </button>
@@ -954,14 +957,14 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             </div>
 
             {/* SKS Quota Meter */}
-            <div className="bg-canvas border-2 border-ink rounded-xl p-3 space-y-1.5">
+            <div className="bg-surface-subtle border-2 border-ink rounded-xl p-3 space-y-1.5">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span>{getIpsTierLabel(activeStudent.ips)}</span>
-                <span className={`font-mono text-sm ${overQuota ? 'text-poppy-flame' : 'text-ink'}`}>
+                <span className={`font-mono text-sm ${overQuota ? 'text-poppy-flame dark:text-rose-400' : 'text-fg'}`}>
                   {totalSks} / {maxSks} SKS
                 </span>
               </div>
-              <div className="w-full h-3.5 bg-white border-2 border-ink rounded-full overflow-hidden">
+              <div className="w-full h-3.5 bg-white dark:bg-[#2d1c12] border-2 border-ink rounded-full overflow-hidden">
                 <div
                   className={`h-full transition-all duration-200 ${
                     overQuota ? 'bg-poppy-flame' : sksRatio >= 90 ? 'bg-sunset-pop' : 'bg-cool-indigo'
@@ -971,7 +974,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               </div>
               <div className="flex items-center justify-between pt-1">
                 {isUpperSemesterAllowed(activeStudent.targetSemester) ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-sage-mist border border-ink px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 dark:text-white bg-sage-mist border border-ink px-2 py-0.5 rounded-full">
                     <Unlock className="w-3 h-3" />
                     Ambil Atas Diizinkan (Target Sem 3+)
                   </span>
@@ -982,7 +985,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </span>
                 )}
                 {overQuota && (
-                  <span className="font-mono text-[10px] font-extrabold text-poppy-flame">
+                  <span className="font-mono text-[10px] font-extrabold text-poppy-flame dark:text-rose-400">
                     Kelebihan {totalSks - maxSks} SKS!
                   </span>
                 )}
@@ -991,11 +994,11 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
           </div>
 
           {/* Retake (Nilai D) Panel */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-sans font-extrabold text-sm">Wajib Mengulang (Nilai D)</h3>
-                <p className="text-[11px] text-neutral-500">
+                <p className="text-[11px] text-fg-muted">
                   Prioritas utama di BFS, Dijkstra & Independent Set.
                 </p>
               </div>
@@ -1003,7 +1006,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setRetakePickerOpen((o) => !o)}
-                  className="brutal-btn bg-canvas px-2.5 py-1 text-xs"
+                  className="brutal-btn bg-white text-ink px-2.5 py-1 text-xs"
                 >
                   {retakePickerOpen ? 'Tutup' : '+ Tandai MK'}
                 </button>
@@ -1011,7 +1014,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             </div>
 
             {activeStudent.targetSemester === 1 ? (
-              <p className="text-xs font-serif italic text-neutral-500 bg-canvas border border-dashed border-ink rounded-xl p-2.5">
+              <p className="text-xs font-serif italic text-fg-muted bg-surface-subtle border border-dashed border-ink rounded-xl p-2.5">
                 Mahasiswa baru (masuk Semester 1) belum memiliki mata kuliah sebelumnya untuk diulang.
               </p>
             ) : (
@@ -1029,10 +1032,10 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           key={code}
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-ink text-[11px] font-bold ${
                             isTaken
-                              ? 'bg-sage-mist text-ink'
+                              ? 'bg-sage-mist text-accent-fg'
                               : isOfferedNow
                                 ? 'bg-poppy-flame text-white'
-                                : 'bg-spring-field text-ink'
+                                : 'bg-spring-field text-accent-fg'
                           }`}
                           title={
                             isTaken
@@ -1045,7 +1048,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           {isTaken ? '✓' : isOfferedNow ? '!' : '⏳'} {code}{' '}
                           {info ? `• ${info.name}` : ''}
                           {!isTaken && !isOfferedNow && (
-                            <span className="font-mono text-[9px] bg-white border border-ink px-1 rounded">
+                            <span className="font-mono text-[9px] bg-white text-ink border border-ink px-1 rounded">
                               {getSemesterParityLabel(oppositeParity)}
                             </span>
                           )}
@@ -1064,7 +1067,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 )}
 
                 {deferredRetakes.length > 0 && (
-                  <div className="bg-spring-field/55 border border-ink rounded-xl px-2.5 py-2 text-[11px] font-semibold text-ink/85 flex items-start gap-1.5">
+                  <div className="bg-spring-field/75 text-accent-fg border border-ink rounded-xl px-2.5 py-2 text-[11px] font-semibold flex items-start gap-1.5">
                     <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                     <span>
                       {deferredRetakes.length} MK nilai D ({deferredRetakes.map((m) => m.courseCode).join(', ')})
@@ -1096,7 +1099,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 )}
 
                 {retakePickerOpen && (
-                  <div className="bg-canvas border-2 border-ink rounded-xl p-2.5 space-y-2">
+                  <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5 space-y-2">
                     <input
                       className="brutal-input py-1 text-xs"
                       placeholder={`Cari MK Sem 1–${activeStudent.targetSemester - 1}...`}
@@ -1111,7 +1114,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         return (
                           <label
                             key={mk.courseCode}
-                            className="flex items-center gap-2 text-xs px-2 py-1 rounded-lg hover:bg-white cursor-pointer"
+                            className="flex items-center gap-2 text-xs px-2 py-1 rounded-lg hover:bg-soft-cloud cursor-pointer"
                           >
                             <input
                               type="checkbox"
@@ -1123,12 +1126,12 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                             <span className="truncate flex-1">{mk.name}</span>
                             <span
                               className={`font-mono text-[9px] font-bold px-1 rounded border border-ink ${
-                                matches ? 'bg-sage-mist' : 'bg-neutral-100 text-neutral-500'
+                                matches ? 'bg-sage-mist text-accent-fg' : 'bg-surface text-fg-muted'
                               }`}
                             >
                               S{mk.semester} {mkParity === 'GANJIL' ? 'GJ' : 'GP'}
                             </span>
-                            <span className="font-mono text-[10px] text-neutral-500">{mk.sks}</span>
+                            <span className="font-mono text-[10px] text-fg-muted">{mk.sks}</span>
                           </label>
                         );
                       })}
@@ -1140,20 +1143,20 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
           </div>
 
           {/* Assigned Schedule Card */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex items-center justify-between border-b-2 border-ink pb-2 gap-2">
               <div>
                 <h3 className="font-sans font-extrabold text-sm">
                   Jadwal Target Sem {activeStudent.targetSemester} ({sortedAssigned.length} MK)
                 </h3>
-                <p className="font-mono text-[10px] text-neutral-500">
+                <p className="font-mono text-[10px] text-fg-muted">
                   {targetTerm.label} • {SEMESTER_TOTAL_WEEKS} minggu (W1–8 &amp; W9–16)
                 </p>
               </div>
               <span
                 className={`brutal-badge text-[10px] ${
                   assignedConflictGraph.edges.length === 0
-                    ? 'bg-sage-mist text-ink'
+                    ? 'bg-sage-mist text-accent-fg'
                     : 'bg-poppy-flame text-white'
                 }`}
               >
@@ -1182,8 +1185,8 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                     key={sec.id}
                     className={`border-2 rounded-xl px-3 py-2 flex items-start justify-between gap-2 ${
                       hasConflict
-                        ? 'border-poppy-flame bg-red-50'
-                        : 'border-ink bg-canvas'
+                        ? 'border-poppy-flame bg-red-50 dark:bg-poppy-flame/25'
+                        : 'border-ink bg-surface-subtle'
                     }`}
                   >
                     <div className="min-w-0">
@@ -1192,28 +1195,28 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           {slot ? `${DAY_SHORT_MAP[slot.day]} ${slot.label}` : sec.slotId}
                         </span>
                         <span className="font-mono text-[11px] font-bold">{sec.courseCode}</span>
-                        <span className="font-mono text-[10px] text-neutral-600">{sec.sks} SKS</span>
+                        <span className="font-mono text-[10px] text-fg-muted">{sec.sks} SKS</span>
                         {isRetake && (
                           <span className="bg-poppy-flame text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
                             WAJIB ULANG • D
                           </span>
                         )}
                         {isUpper && (
-                          <span className="bg-blue-breeze border border-ink text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
+                          <span className="bg-blue-breeze text-accent-fg border border-ink text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
                             Ambil Atas
                           </span>
                         )}
                       </div>
                       <p className="font-sans font-bold text-xs mt-1 truncate">{sec.name}</p>
-                      <p className="font-mono text-[10px] text-neutral-600">
+                      <p className="font-mono text-[10px] text-fg-muted">
                         {sec.classLabel} • {sec.room}
                       </p>
-                      <p className="text-[10px] text-neutral-600 mt-0.5 leading-snug">
+                      <p className="text-[10px] text-fg-muted mt-0.5 leading-snug">
                         {lec.isTeamTeaching ? (
                           <>
-                            <span className="font-mono font-bold">W1–8:</span> {lec.half1}{' '}
-                            <span className="text-neutral-400">|</span>{' '}
-                            <span className="font-mono font-bold">W9–16:</span> {lec.half2}
+                            <span className="font-mono font-bold text-fg">W1–8:</span> {lec.half1}{' '}
+                            <span className="opacity-60">|</span>{' '}
+                            <span className="font-mono font-bold text-fg">W9–16:</span> {lec.half2}
                           </>
                         ) : (
                           lec.half1
@@ -1232,7 +1235,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 );
               })}
               {sortedAssigned.length === 0 && (
-                <div className="text-center py-6 text-xs text-neutral-500 font-serif border-2 border-dashed border-neutral-300 rounded-xl">
+                <div className="text-center py-6 text-xs text-fg-muted font-serif border-2 border-dashed border-ink/40 rounded-xl">
                   Belum ada mata kuliah diambil. Pilih dari katalog di sebelah kanan.
                 </div>
               )}
@@ -1252,7 +1255,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
         {/* RIGHT COLUMN: Catalog + Graph Analysis Tabs */}
         <div className="xl:col-span-7 space-y-4">
           {/* Course Catalog Picker */}
-          <div className="brutal-card p-4 bg-white space-y-3">
+          <div className="brutal-card p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1261,14 +1264,16 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </h2>
                   <span
                     className={`brutal-badge text-[10px] ${
-                      targetParity === 'GANJIL' ? 'bg-blue-haze text-ink' : 'bg-sage-mist text-ink'
+                      targetParity === 'GANJIL'
+                        ? 'bg-blue-haze text-accent-fg'
+                        : 'bg-sage-mist text-accent-fg'
                     }`}
                   >
                     Periode {getSemesterParityLabel(targetParity)} • S
                     {getSemestersForParity(targetParity).join(',')}
                   </span>
                 </div>
-                <p className="text-[11px] text-neutral-500 mt-0.5">
+                <p className="text-[11px] text-fg-muted mt-0.5">
                   Hanya MK periode {getSemesterParityLabel(targetParity)} (16 mgg) yang dapat
                   di-assign untuk target Sem {activeStudent.targetSemester}. Wajib Ulang (D) di atas.
                 </p>
@@ -1281,7 +1286,9 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   if (next) setInspectorTab('independent');
                 }}
                 className={`brutal-btn px-3 py-1.5 text-xs ${
-                  candidateMode ? 'bg-spring-field text-ink' : 'bg-canvas text-ink'
+                  candidateMode
+                    ? 'bg-spring-field text-accent-fg'
+                    : 'bg-white text-ink'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -1292,7 +1299,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             </div>
 
             {activeProgram === 'SAINS_DATA' && activeStudent.targetSemester >= 6 && (
-              <div className="bg-spring-field/60 border border-ink rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-1.5">
+              <div className="bg-spring-field/75 text-accent-fg border border-ink rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-1.5">
                 <Info className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   Dataset S1 Sains Data saat ini memuat Semester I–V. Tambah MK Semester VI–VIII &amp;
@@ -1302,11 +1309,11 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
             )}
 
             {/* Filters */}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
               <div className="sm:col-span-2 relative">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted pointer-events-none" />
                 <input
-                  className="brutal-input pl-8 py-1.5 text-xs"
+                  className="brutal-input pl-9 py-1.5 text-xs"
                   placeholder="Cari kode / nama MK / dosen / ruang..."
                   value={catSearch}
                   onChange={(e) => setCatSearch(e.target.value)}
@@ -1331,7 +1338,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </option>
                 ))}
               </select>
-              <label className="inline-flex items-center gap-1.5 bg-canvas border-2 border-ink rounded-xl px-2.5 py-1.5 text-[11px] font-bold cursor-pointer select-none">
+              <label className="inline-flex items-center gap-1.5 bg-surface-subtle text-fg border-2 border-ink rounded-xl px-2.5 py-1.5 text-[11px] font-bold cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={showOtherParityCatalog}
@@ -1389,14 +1396,14 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                     key={sec.id}
                     className={`border-2 rounded-xl px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors ${
                       isWrongParity
-                        ? 'border-neutral-300 bg-neutral-50 opacity-70'
+                        ? 'border-ink/40 bg-surface-subtle opacity-65'
                         : check.reason === 'ALREADY_ASSIGNED'
-                          ? 'border-ink bg-sage-mist/60'
+                          ? 'border-ink bg-sage-mist/60 dark:bg-sage-mist/35'
                           : check.isRetake
-                            ? 'border-poppy-flame bg-red-50/40'
+                            ? 'border-poppy-flame bg-red-50/40 dark:bg-poppy-flame/20'
                             : check.reason === 'TIME_CONFLICT'
-                              ? 'border-poppy-flame/70 bg-white'
-                              : 'border-ink bg-white hover:bg-canvas'
+                              ? 'border-poppy-flame/80 bg-surface'
+                              : 'border-ink bg-surface hover:bg-soft-cloud'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -1414,8 +1421,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1">
                           <span
-                            className="px-1.5 py-0.5 rounded border border-ink font-mono text-[10px] font-bold"
-                            style={{ backgroundColor: YEAR_META[sec.year].hex }}
+                            className={`px-1.5 py-0.5 rounded border border-ink font-mono text-[10px] font-bold ${YEAR_META[sec.year].bgClass} text-accent-fg`}
                           >
                             S{sec.semester}
                           </span>
@@ -1423,7 +1429,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           <span className="font-sans font-bold text-xs sm:text-sm truncate">
                             {sec.name}
                           </span>
-                          <span className="font-mono text-[10px] font-bold bg-canvas border border-ink px-1.5 py-0.5 rounded">
+                          <span className="font-mono text-[10px] font-bold bg-surface-subtle text-fg border border-ink px-1.5 py-0.5 rounded">
                             {sec.classLabel}
                           </span>
                           <span className="font-mono text-[10px] font-bold">{sec.sks} SKS</span>
@@ -1431,7 +1437,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                             <span
                               className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${
                                 isWrongParity
-                                  ? 'bg-spring-field text-ink border border-ink'
+                                  ? 'bg-spring-field text-accent-fg border border-ink'
                                   : 'bg-poppy-flame text-white'
                               }`}
                             >
@@ -1443,36 +1449,36 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           {!isWrongParity &&
                             check.isUpperSemester &&
                             check.reason !== 'UPPER_SEMESTER_LOCKED' && (
-                              <span className="bg-blue-breeze border border-ink text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
+                              <span className="bg-blue-breeze text-accent-fg border border-ink text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
                                 Ambil Atas
                               </span>
                             )}
                           {sec.category === 'Agama' && sec.notes && (
-                            <span title={sec.notes} className="text-cool-indigo cursor-help">
+                            <span title={sec.notes} className="text-cool-indigo dark:text-sky-300 cursor-help">
                               <Info className="w-3.5 h-3.5" />
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-neutral-600 flex flex-wrap gap-x-2">
+                        <div className="mt-0.5 font-mono text-[11px] text-fg-muted flex flex-wrap gap-x-2">
                           <span>{slot ? `${slot.day}, ${slot.label}` : sec.slotId}</span>
                           <span>• {sec.room}</span>
                           {sec.rmk && (
-                            <span className="font-sans text-[10px] font-semibold text-cool-indigo">
+                            <span className="font-sans text-[10px] font-semibold text-cool-indigo dark:text-sky-300">
                               • {sec.rmk}
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 text-[10.5px] text-neutral-700 leading-snug">
+                        <div className="mt-0.5 text-[10.5px] text-fg/85 leading-snug">
                           {lec.isTeamTeaching ? (
                             <div className="flex flex-wrap gap-x-2 gap-y-0.5">
                               <span>
-                                <span className="font-mono text-[9.5px] font-extrabold bg-blue-haze/80 border border-ink px-1 rounded mr-1">
+                                <span className="font-mono text-[9.5px] font-extrabold bg-blue-haze/85 text-accent-fg border border-ink px-1 rounded mr-1">
                                   W1–8
                                 </span>
                                 {lec.half1}
                               </span>
                               <span>
-                                <span className="font-mono text-[9.5px] font-extrabold bg-sage-mist/90 border border-ink px-1 rounded mr-1">
+                                <span className="font-mono text-[9.5px] font-extrabold bg-sage-mist/90 text-accent-fg border border-ink px-1 rounded mr-1">
                                   W9–16
                                 </span>
                                 {lec.half2}
@@ -1481,12 +1487,12 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           ) : (
                             <span>
                               {lec.half1}{' '}
-                              <span className="font-mono text-[9px] text-neutral-500">(W1–16)</span>
+                              <span className="font-mono text-[9px] text-fg-muted">(W1–16)</span>
                             </span>
                           )}
                         </div>
                         {check.reason === 'TIME_CONFLICT' && check.conflictingSection && (
-                          <div className="mt-1 text-[11px] font-bold text-poppy-flame">
+                          <div className="mt-1 text-[11px] font-bold text-poppy-flame dark:text-rose-300">
                             ⚠ Bentrok dengan {check.conflictingSection.name} (
                             {check.conflictingSection.classLabel})
                           </div>
@@ -1530,7 +1536,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSwitchParallelSection(sec)}
-                          className="brutal-btn bg-blue-haze text-ink px-2.5 py-1 text-[11px]"
+                          className="brutal-btn bg-blue-haze text-accent-fg px-2.5 py-1 text-[11px]"
                           title="Pindah ke kelas paralel ini"
                         >
                           Pindah Kelas
@@ -1538,7 +1544,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       ) : check.reason === 'WRONG_SEMESTER_PARITY' ? (
                         <span
                           title={check.message}
-                          className="inline-flex items-center gap-1 bg-neutral-200 border border-neutral-500 px-2 py-1 rounded-lg text-[10px] font-bold text-neutral-600"
+                          className="inline-flex items-center gap-1 bg-surface-subtle border border-ink/50 px-2 py-1 rounded-lg text-[10px] font-bold text-fg-muted"
                         >
                           <Lock className="w-3 h-3" />
                           Beda Periode
@@ -1546,7 +1552,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       ) : check.reason === 'UPPER_SEMESTER_LOCKED' ? (
                         <span
                           title={check.message}
-                          className="inline-flex items-center gap-1 bg-neutral-200 border border-ink px-2 py-1 rounded-lg text-[10px] font-bold text-neutral-600"
+                          className="inline-flex items-center gap-1 bg-surface-subtle border border-ink px-2 py-1 rounded-lg text-[10px] font-bold text-fg-muted"
                         >
                           <Lock className="w-3 h-3" />
                           Terkunci
@@ -1554,7 +1560,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       ) : (
                         <span
                           title={check.message}
-                          className="inline-flex items-center bg-neutral-100 border border-neutral-400 px-2 py-1 rounded-lg text-[10px] font-bold text-neutral-600"
+                          className="inline-flex items-center bg-surface-subtle border border-ink/50 px-2 py-1 rounded-lg text-[10px] font-bold text-fg-muted"
                         >
                           {check.reason === 'SKS_EXCEEDED' ? 'SKS Penuh' : 'Sudah Agama'}
                         </span>
@@ -1564,7 +1570,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 );
               })}
               {filteredCatalog.length === 0 && (
-                <div className="p-6 text-center text-xs text-neutral-500">
+                <div className="p-6 text-center text-xs text-fg-muted">
                   Tidak ada sesi mata kuliah yang cocok.
                 </div>
               )}
@@ -1572,8 +1578,8 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
           </div>
 
           {/* Graph Analysis & Optimization Tabs */}
-          <div className="brutal-card overflow-hidden bg-white">
-            <div className="grid grid-cols-3 border-b-2 border-ink bg-canvas">
+          <div className="brutal-card overflow-hidden">
+            <div className="grid grid-cols-3 border-b-2 border-ink bg-surface-subtle">
               {(
                 [
                   { id: 'bfs', label: 'BFS Inspector' },
@@ -1588,7 +1594,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   className={`py-2.5 px-2 text-xs sm:text-sm font-extrabold border-r last:border-r-0 border-ink transition-colors cursor-pointer ${
                     inspectorTab === tab.id
                       ? 'bg-sunset-pop text-ink'
-                      : 'bg-canvas text-neutral-600 hover:bg-white'
+                      : 'bg-surface-subtle text-fg-muted hover:bg-soft-cloud'
                   }`}
                 >
                   {tab.label}
@@ -1601,13 +1607,13 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               {inspectorTab === 'bfs' && (
                 <div className="space-y-4">
                   {/* Minimum Swap Solver */}
-                  <div className="bg-blue-haze/50 border-2 border-ink rounded-xl p-3 space-y-2.5">
+                  <div className="bg-blue-haze/50 dark:bg-blue-haze/30 border-2 border-ink rounded-xl p-3 space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <h4 className="font-sans font-extrabold text-xs uppercase tracking-wider">
                           BFS Minimum-Swap Solver (Kelas Paralel)
                         </h4>
-                        <p className="text-[11px] text-neutral-700">
+                        <p className="text-[11px] text-fg/85">
                           Cari perubahan kelas paling sedikit agar matkul target bisa masuk tanpa bentrok.
                         </p>
                       </div>
@@ -1641,17 +1647,19 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                     {bfsSwapResult && (
                       <div
                         className={`border-2 border-ink rounded-xl p-3 text-xs space-y-2 ${
-                          bfsSwapResult.found ? 'bg-sage-mist' : 'bg-red-50'
+                          bfsSwapResult.found
+                            ? 'bg-sage-mist text-accent-fg'
+                            : 'bg-red-50 dark:bg-poppy-flame/25 text-fg'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2 font-bold">
                           <span>{bfsSwapResult.message}</span>
-                          <span className="font-mono text-[10px] bg-white border border-ink px-1.5 py-0.5 rounded shrink-0">
+                          <span className="font-mono text-[10px] bg-white text-ink border border-ink px-1.5 py-0.5 rounded shrink-0">
                             {bfsSwapResult.exploredStates} state
                           </span>
                         </div>
                         {bfsSwapResult.found && bfsSwapResult.swaps.length > 0 && (
-                          <ul className="space-y-1 font-mono text-[11px]">
+                          <ul className="space-y-1 font-mono text-[11px] text-ink">
                             {bfsSwapResult.swaps.map((sw) => (
                               <li key={sw.courseCode} className="bg-white border border-ink rounded-lg px-2.5 py-1">
                                 {sw.isAddition ? (
@@ -1692,7 +1700,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         type="button"
                         onClick={() => setBfsScope('assigned')}
                         className={`px-2.5 py-1 rounded-lg border border-ink text-[11px] font-bold cursor-pointer ${
-                          bfsScope === 'assigned' ? 'bg-ink text-white' : 'bg-white'
+                          bfsScope === 'assigned' ? 'bg-ink text-white' : 'bg-white text-ink'
                         }`}
                       >
                         Jadwal Terambil ({assignedSections.length})
@@ -1701,7 +1709,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         type="button"
                         onClick={() => setBfsScope('semester')}
                         className={`px-2.5 py-1 rounded-lg border border-ink text-[11px] font-bold cursor-pointer ${
-                          bfsScope === 'semester' ? 'bg-ink text-white' : 'bg-white'
+                          bfsScope === 'semester' ? 'bg-ink text-white' : 'bg-white text-ink'
                         }`}
                       >
                         Paket Sem {activeStudent.targetSemester} ({targetSemesterSections.length})
@@ -1712,7 +1720,9 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         type="button"
                         onClick={() => setBfsColorView('bipartite')}
                         className={`px-2.5 py-1 rounded-lg border border-ink text-[11px] font-bold cursor-pointer ${
-                          bfsColorView === 'bipartite' ? 'bg-blue-breeze' : 'bg-white'
+                          bfsColorView === 'bipartite'
+                            ? 'bg-blue-breeze text-accent-fg'
+                            : 'bg-white text-ink'
                         }`}
                       >
                         Bipartite 2-Warna
@@ -1721,7 +1731,9 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         type="button"
                         onClick={() => setBfsColorView('component')}
                         className={`px-2.5 py-1 rounded-lg border border-ink text-[11px] font-bold cursor-pointer ${
-                          bfsColorView === 'component' ? 'bg-blue-breeze' : 'bg-white'
+                          bfsColorView === 'component'
+                            ? 'bg-blue-breeze text-accent-fg'
+                            : 'bg-white text-ink'
                         }`}
                       >
                         Cluster Komponen
@@ -1730,20 +1742,20 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-xs">
-                    <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                      <div className="text-[10px] font-bold text-neutral-500">Komponen (BFS)</div>
+                    <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                      <div className="text-[10px] font-bold text-fg-muted">Komponen (BFS)</div>
                       <div className="text-lg font-extrabold">{bfsComponents.length}</div>
                     </div>
-                    <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                      <div className="text-[10px] font-bold text-neutral-500">Sisi Konflik</div>
+                    <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                      <div className="text-[10px] font-bold text-fg-muted">Sisi Konflik</div>
                       <div className="text-lg font-extrabold">{bfsGraph.edges.length}</div>
                     </div>
                     <div
-                      className={`col-span-2 sm:col-span-1 border-2 border-ink rounded-xl p-2.5 ${
+                      className={`col-span-2 sm:col-span-1 border-2 border-ink rounded-xl p-2.5 text-accent-fg ${
                         bipartiteResult.isBipartite ? 'bg-sage-mist' : 'bg-spring-field'
                       }`}
                     >
-                      <div className="text-[10px] font-bold text-neutral-700">Bipartite (2-Shift)?</div>
+                      <div className="text-[10px] font-bold opacity-85">Bipartite (2-Shift)?</div>
                       <div className="text-sm font-extrabold mt-0.5">
                         {bipartiteResult.isBipartite ? 'YA (Bipartite)' : 'TIDAK (Odd Cycle)'}
                       </div>
@@ -1751,8 +1763,8 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </div>
 
                   {!bipartiteResult.isBipartite && bipartiteResult.oddCycle.length > 0 && (
-                    <div className="bg-red-50 border-2 border-poppy-flame rounded-xl px-3 py-2 text-[11px] font-mono">
-                      <strong className="text-poppy-flame">Odd Cycle terdeteksi:</strong>{' '}
+                    <div className="bg-red-50 dark:bg-poppy-flame/25 border-2 border-poppy-flame rounded-xl px-3 py-2 text-[11px] font-mono">
+                      <strong className="text-poppy-flame dark:text-rose-300">Odd Cycle terdeteksi:</strong>{' '}
                       {bipartiteResult.oddCycle.join(' → ')}
                     </div>
                   )}
@@ -1778,13 +1790,13 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       {bfsComponents.map((comp) => (
                         <div
                           key={comp.id}
-                          className="bg-canvas border border-ink rounded-lg px-2.5 py-1.5 text-[11px] font-mono"
+                          className="bg-surface-subtle border border-ink rounded-lg px-2.5 py-1.5 text-[11px] font-mono"
                         >
                           <span className="font-extrabold">Cluster #{comp.id}</span> (
                           {comp.nodeIds.length} simpul, {comp.edgeCount} sisi):{' '}
                           {comp.layers.map((layer, idx) => (
                             <span key={idx} className="mr-2">
-                              <span className="font-bold text-cool-indigo">L{idx}</span>:[
+                              <span className="font-bold text-cool-indigo dark:text-sky-300">L{idx}</span>:[
                               {layer.join(', ')}]
                             </span>
                           ))}
@@ -1798,8 +1810,8 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               {/* TAB 2: DIJKSTRA OPTIMIZER */}
               {inspectorTab === 'dijkstra' && (
                 <div className="space-y-3.5">
-                  <p className="font-serif text-xs text-neutral-600">
-                    Membangun <strong>Layered Weighted DAG</strong> (bobot sisi non-negatif) dari
+                  <p className="font-serif text-xs text-fg-muted">
+                    Membangun <strong className="text-fg">Layered Weighted DAG</strong> (bobot sisi non-negatif) dari
                     kombinasi kelas paralel untuk menemukan jalur jadwal dengan total penalti terendah.
                   </p>
 
@@ -1814,7 +1826,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                     ).map((item) => (
                       <label
                         key={item.key}
-                        className="flex items-center gap-2 bg-canvas border-2 border-ink rounded-xl px-3 py-2 font-semibold cursor-pointer"
+                        className="flex items-center gap-2 bg-surface-subtle border-2 border-ink rounded-xl px-3 py-2 font-semibold cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -1839,47 +1851,47 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
 
                   {dijkstraResult && (
                     <div className="space-y-3 pt-1">
-                      <div className="bg-spring-field border-2 border-ink rounded-xl p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+                      <div className="bg-spring-field text-accent-fg border-2 border-ink rounded-xl p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
                         <span>{dijkstraResult.message}</span>
-                        <span className="font-mono text-[10px] bg-white border border-ink px-2 py-0.5 rounded">
+                        <span className="font-mono text-[10px] bg-white text-ink border border-ink px-2 py-0.5 rounded">
                           {dijkstraResult.visitedNodes} node • {dijkstraResult.edgesEvaluated} edge •{' '}
                           {dijkstraResult.durationMs} ms
                         </span>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
-                        <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                          <div className="text-[10px] text-neutral-500 font-bold">Total Cost</div>
+                        <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                          <div className="text-[10px] text-fg-muted font-bold">Total Cost</div>
                           <div className="font-extrabold text-sm mt-0.5">
                             {dijkstraResult.originalMetrics.totalCost} →{' '}
-                            <span className="text-emerald-700">
+                            <span className="text-emerald-700 dark:text-emerald-400">
                               {dijkstraResult.optimalMetrics.totalCost}
                             </span>
                           </div>
                         </div>
-                        <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                          <div className="text-[10px] text-neutral-500 font-bold">Total Jeda</div>
+                        <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                          <div className="text-[10px] text-fg-muted font-bold">Total Jeda</div>
                           <div className="font-extrabold text-sm mt-0.5">
                             {formatDurationId(dijkstraResult.originalMetrics.totalGapMinutes)} →{' '}
-                            <span className="text-emerald-700">
+                            <span className="text-emerald-700 dark:text-emerald-400">
                               {formatDurationId(dijkstraResult.optimalMetrics.totalGapMinutes)}
                             </span>
                           </div>
                         </div>
-                        <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                          <div className="text-[10px] text-neutral-500 font-bold">Jam Pagi</div>
+                        <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                          <div className="text-[10px] text-fg-muted font-bold">Jam Pagi</div>
                           <div className="font-extrabold text-sm mt-0.5">
                             {dijkstraResult.originalMetrics.earlyMorningCount} →{' '}
-                            <span className="text-emerald-700">
+                            <span className="text-emerald-700 dark:text-emerald-400">
                               {dijkstraResult.optimalMetrics.earlyMorningCount}
                             </span>
                           </div>
                         </div>
-                        <div className="bg-canvas border-2 border-ink rounded-xl p-2.5">
-                          <div className="text-[10px] text-neutral-500 font-bold">Hari Aktif</div>
+                        <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5">
+                          <div className="text-[10px] text-fg-muted font-bold">Hari Aktif</div>
                           <div className="font-extrabold text-sm mt-0.5">
                             {dijkstraResult.originalMetrics.activeDaysCount} →{' '}
-                            <span className="text-cool-indigo">
+                            <span className="text-cool-indigo dark:text-sky-300">
                               {dijkstraResult.optimalMetrics.activeDaysCount}
                             </span>
                           </div>
@@ -1892,7 +1904,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           {dijkstraResult.changedCourses.map((ch) => (
                             <div
                               key={ch.courseCode}
-                              className="bg-sage-mist border border-ink rounded-lg px-3 py-1.5 text-[11px] font-mono"
+                              className="bg-sage-mist text-accent-fg border border-ink rounded-lg px-3 py-1.5 text-[11px] font-mono"
                             >
                               <strong>{ch.courseCode}</strong> ({ch.courseName}):{' '}
                               {ch.from.classLabel} ({slotMap.get(ch.from.slotId)?.day}{' '}
@@ -1922,12 +1934,12 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                             {dijkstraResult.dailyTransitions.map((tr, i) => (
                               <div
                                 key={i}
-                                className="bg-canvas border border-ink rounded-lg px-2.5 py-1 flex flex-wrap justify-between gap-2"
+                                className="bg-surface-subtle border border-ink rounded-lg px-2.5 py-1 flex flex-wrap justify-between gap-2"
                               >
                                 <span>
                                   <strong>{tr.day}:</strong> {tr.fromLabel} → {tr.toLabel}
                                 </span>
-                                <span className="font-bold text-cool-indigo">
+                                <span className="font-bold text-cool-indigo dark:text-sky-300">
                                   jeda {tr.gapMinutes} mnt (w={tr.weight})
                                 </span>
                               </div>
@@ -1960,7 +1972,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                               </thead>
                               <tbody>
                                 {dijkstraResult.distanceTable.map((row, idx) => (
-                                  <tr key={idx} className="border-t border-neutral-200 odd:bg-canvas">
+                                  <tr key={idx} className="border-t border-neutral-200 dark:border-white/10 odd:bg-surface-subtle">
                                     <td className="px-2 py-1 font-bold">{row.nodeKey}</td>
                                     <td className="px-2 py-1">{row.actionLabel}</td>
                                     <td className="px-2 py-1 text-right">{row.edgeWeight}</td>
@@ -1982,10 +1994,10 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               {/* TAB 3: INDEPENDENT SET */}
               {inspectorTab === 'independent' && (
                 <div className="space-y-3">
-                  <p className="font-serif text-xs text-neutral-600">
-                    Mencari <strong>Maximum Weight Independent Set</strong> (branch-and-bound)
-                    dengan batas kuota IPS <strong>{maxSks} SKS</strong>. Seluruh matkul{' '}
-                    <span className="font-bold text-poppy-flame">Wajib Ulang (D)</span> otomatis
+                  <p className="font-serif text-xs text-fg-muted">
+                    Mencari <strong className="text-fg">Maximum Weight Independent Set</strong> (branch-and-bound)
+                    dengan batas kuota IPS <strong className="text-fg">{maxSks} SKS</strong>. Seluruh matkul{' '}
+                    <span className="font-bold text-poppy-flame dark:text-rose-300">Wajib Ulang (D)</span> otomatis
                     di-pin dengan prioritas tertinggi.
                   </p>
 
@@ -1999,20 +2011,20 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                           .map((c) => c.courseCode);
                         setCandidateCodes(Array.from(new Set([...candidateCodes, ...pkg])));
                       }}
-                      className="brutal-btn bg-canvas px-3 py-1.5 text-xs"
+                      className="brutal-btn bg-white text-ink px-3 py-1.5 text-xs"
                     >
                       + Tambah Paket Sem {activeStudent.targetSemester}
                     </button>
                     <button
                       type="button"
                       onClick={() => setCandidateCodes([])}
-                      className="brutal-btn bg-white px-3 py-1.5 text-xs"
+                      className="brutal-btn bg-white text-ink px-3 py-1.5 text-xs"
                     >
                       Bersihkan Kandidat
                     </button>
                   </div>
 
-                  <div className="bg-canvas border-2 border-ink rounded-xl p-2.5 flex flex-wrap gap-1.5 min-h-[48px]">
+                  <div className="bg-surface-subtle border-2 border-ink rounded-xl p-2.5 flex flex-wrap gap-1.5 min-h-[48px]">
                     {activeParityRetakeCodes.map((code) => (
                       <span
                         key={`pin-${code}`}
@@ -2026,7 +2038,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                       .map((code) => (
                         <span
                           key={code}
-                          className="inline-flex items-center gap-1 bg-white border border-ink rounded-full px-2 py-0.5 text-[10px] font-mono font-bold"
+                          className="inline-flex items-center gap-1 bg-white text-ink border border-ink rounded-full px-2 py-0.5 text-[10px] font-mono font-bold"
                         >
                           {code}
                           <button
@@ -2039,7 +2051,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                         </span>
                       ))}
                     {candidateCodes.length === 0 && activeStudent.retakeCourseCodes.length === 0 && (
-                      <span className="text-[11px] text-neutral-500 font-serif italic">
+                      <span className="text-[11px] text-fg-muted font-serif italic">
                         Aktifkan Mode Kandidat di katalog atas untuk mencentang mata kuliah.
                       </span>
                     )}
@@ -2055,14 +2067,14 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                   </button>
 
                   {isResult && (
-                    <div className="bg-sage-mist border-2 border-ink rounded-xl p-3 space-y-2 text-xs">
+                    <div className="bg-sage-mist text-accent-fg border-2 border-ink rounded-xl p-3 space-y-2 text-xs">
                       <div className="flex items-start justify-between gap-2 font-bold">
                         <span>{isResult.message}</span>
-                        <span className="font-mono text-[10px] bg-white border border-ink px-2 py-0.5 rounded shrink-0">
+                        <span className="font-mono text-[10px] bg-white text-ink border border-ink px-2 py-0.5 rounded shrink-0">
                           {isResult.exploredBranches} cabang
                         </span>
                       </div>
-                      <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                      <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-ink">
                         {isResult.selectedSections.map((sec) => (
                           <span
                             key={sec.id}
@@ -2096,8 +2108,8 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
 
       {/* Checkout Warning Modal if D-grade retakes missing */}
       {checkoutWarnOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/55">
-          <div className="brutal-card max-w-md w-full p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+          <div className="brutal-card animate-modal-pop max-w-md w-full p-5 space-y-4">
             <div className="flex items-start gap-3">
               <div className="p-2 rounded-xl bg-poppy-flame text-white border-2 border-ink shrink-0">
                 <AlertTriangle className="w-5 h-5" />
@@ -2106,11 +2118,11 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
                 <h3 className="font-sans font-extrabold text-base">
                   Matkul Wajib Ulang (D) Belum Lengkap!
                 </h3>
-                <p className="font-serif text-xs text-neutral-600 mt-1">
-                  Mahasiswa <strong>{activeStudent.name}</strong> masih memiliki mata kuliah nilai D
+                <p className="font-serif text-xs text-fg-muted mt-1">
+                  Mahasiswa <strong className="text-fg">{activeStudent.name}</strong> masih memiliki mata kuliah nilai D
                   yang belum masuk ke jadwal:
                 </p>
-                <ul className="mt-2 space-y-1 font-mono text-xs text-poppy-flame font-bold">
+                <ul className="mt-2 space-y-1 font-mono text-xs text-poppy-flame dark:text-rose-300 font-bold">
                   {missingRetakes.map((m) => (
                     <li key={m.courseCode}>
                       • {m.courseCode} — {m.name} ({m.sks} SKS)
@@ -2123,7 +2135,7 @@ export const StudentSchedulerPanel: React.FC<StudentSchedulerPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setCheckoutWarnOpen(false)}
-                className="brutal-btn bg-white px-3.5 py-2 text-xs"
+                className="brutal-btn bg-white text-ink px-3.5 py-2 text-xs"
               >
                 Lengkapi Dulu
               </button>

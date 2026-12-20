@@ -223,10 +223,10 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
   return (
     <div className="space-y-4">
       {/* Controls Bar */}
-      <div className="brutal-card p-4 bg-white space-y-3">
+      <div className="brutal-card p-4 space-y-3">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 mr-1">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-fg-muted mr-1">
               Periode:
             </span>
             {(
@@ -241,7 +241,9 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 type="button"
                 onClick={() => setParity(opt.id)}
                 className={`px-3 py-1.5 rounded-xl border-2 border-ink text-xs font-bold cursor-pointer ${
-                  parity === opt.id ? 'bg-ink text-white shadow-brutal-sm' : 'bg-canvas text-ink'
+                  parity === opt.id
+                    ? 'bg-ink text-white shadow-brutal-sm'
+                    : 'bg-surface-subtle text-fg hover:bg-soft-cloud'
                 }`}
               >
                 {opt.label}
@@ -280,9 +282,9 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
         </div>
 
         {/* Cross-program Scope Switcher */}
-        <div className="pt-2.5 border-t-2 border-dashed border-neutral-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="pt-2.5 border-t-2 border-dashed border-neutral-200 dark:border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-600">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-fg-muted">
               Cakupan Prodi:
             </span>
             <button
@@ -308,7 +310,9 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
 
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-ink font-mono text-[10.5px] font-bold ${
-              liveCrossConflicts.total === 0 ? 'bg-sage-mist text-ink' : 'bg-poppy-flame text-white'
+              liveCrossConflicts.total === 0
+                ? 'bg-sage-mist text-accent-fg'
+                : 'bg-poppy-flame text-white'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -338,8 +342,8 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
               }}
               className={`text-left border-2 border-ink rounded-2xl p-4 transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-spring-field shadow-brutal -translate-y-0.5 ring-2 ring-ink'
-                  : 'bg-white shadow-brutal-sm hover:bg-soft-cloud'
+                  ? 'bg-spring-field text-accent-fg shadow-brutal -translate-y-0.5 ring-2 ring-ink dark:ring-white/60'
+                  : 'bg-surface text-fg shadow-brutal-sm hover:bg-soft-cloud'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -357,7 +361,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                   </span>
                 )}
               </div>
-              <p className="text-[11px] font-serif text-ink/75 mt-0.5">
+              <p className={`text-[11px] font-serif mt-0.5 ${isSelected ? 'opacity-90' : 'text-fg-muted'}`}>
                 {algo === 'GREEDY'
                   ? 'Urutan input, pilih warna terkecil bebas tetangga.'
                   : algo === 'WELSH_POWELL'
@@ -366,12 +370,12 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
               </p>
 
               {res && (
-                <div className="mt-3 grid grid-cols-3 gap-2 font-mono">
-                  <div className="bg-white/90 border border-ink rounded-xl p-2 text-center">
+                <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-ink">
+                  <div className="bg-white/95 border border-ink rounded-xl p-2 text-center">
                     <div className="text-[10px] text-neutral-600 font-bold">Slot (χ)</div>
                     <div className="text-lg font-extrabold leading-tight">{res.colorsUsed}</div>
                   </div>
-                  <div className="bg-white/90 border border-ink rounded-xl p-2 text-center">
+                  <div className="bg-white/95 border border-ink rounded-xl p-2 text-center">
                     <div className="text-[10px] text-neutral-600 font-bold">Konflik</div>
                     <div
                       className={`text-lg font-extrabold leading-tight ${
@@ -381,7 +385,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                       {res.conflicts}
                     </div>
                   </div>
-                  <div className="bg-white/90 border border-ink rounded-xl p-2 text-center">
+                  <div className="bg-white/95 border border-ink rounded-xl p-2 text-center">
                     <div className="text-[10px] text-neutral-600 font-bold">Waktu</div>
                     <div className="text-sm font-extrabold leading-tight pt-1">
                       {res.durationMs} ms
@@ -395,7 +399,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
       </div>
 
       {/* Interactive Visualizer + Playback */}
-      <div className="brutal-card p-4 bg-white space-y-3">
+      <div className="brutal-card p-4 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-sans font-extrabold text-sm">
@@ -428,7 +432,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
         </div>
 
         {/* Step-by-step Playback Controls */}
-        <div className="bg-canvas border-2 border-ink rounded-xl p-3 flex flex-col md:flex-row md:items-center gap-3">
+        <div className="bg-surface-subtle border-2 border-ink rounded-xl p-3 flex flex-col md:flex-row md:items-center gap-3">
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
@@ -436,7 +440,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 setIsPlaying(false);
                 setStepCursor(0);
               }}
-              className="brutal-btn bg-white p-1.5 rounded-lg"
+              className="brutal-btn bg-white text-ink p-1.5 rounded-lg"
               title="Mulai dari awal"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -447,7 +451,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 setIsPlaying(false);
                 setStepCursor((c) => Math.max(0, c - 1));
               }}
-              className="brutal-btn bg-white p-1.5 rounded-lg"
+              className="brutal-btn bg-white text-ink p-1.5 rounded-lg"
               title="Langkah sebelumnya"
             >
               <SkipBack className="w-3.5 h-3.5" />
@@ -469,7 +473,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 setIsPlaying(false);
                 setStepCursor((c) => Math.min(totalSteps, c + 1));
               }}
-              className="brutal-btn bg-white p-1.5 rounded-lg"
+              className="brutal-btn bg-white text-ink p-1.5 rounded-lg"
               title="Langkah berikutnya"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -480,7 +484,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 setIsPlaying(false);
                 setStepCursor(totalSteps);
               }}
-              className="brutal-btn bg-white p-1.5 rounded-lg"
+              className="brutal-btn bg-white text-ink p-1.5 rounded-lg"
               title="Lompat ke selesai"
             >
               <FastForward className="w-3.5 h-3.5" />
@@ -497,7 +501,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 setIsPlaying(false);
                 setStepCursor(Number(e.target.value));
               }}
-              className="flex-1 accent-cool-indigo cursor-pointer"
+              className="flex-1 accent-cool-indigo dark:accent-sunset-pop cursor-pointer"
               aria-label="Slider langkah pewarnaan graf"
             />
             <span className="font-mono text-xs font-extrabold whitespace-nowrap">
@@ -523,12 +527,12 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
 
         {/* Active Step Explanation */}
         {currentStep && stepCursor < totalSteps && (
-          <div className="bg-blue-haze border-2 border-ink rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center gap-2">
+          <div className="bg-blue-haze text-accent-fg border-2 border-ink rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center gap-2">
             <span className="bg-ink text-white font-mono font-bold px-2 py-0.5 rounded">
               Step #{currentStep.stepIndex}
             </span>
             <span className="font-mono font-extrabold">{currentStep.nodeId}</span>
-            <span className="text-ink/90">{currentStep.reason}</span>
+            <span className="opacity-95">{currentStep.reason}</span>
           </div>
         )}
 
@@ -544,14 +548,14 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
         />
 
         {/* Edge Legend */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-neutral-700 pt-1">
-          <span className="font-mono font-bold uppercase text-neutral-500">Arti Sisi (E):</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-fg/90 pt-1">
+          <span className="font-mono font-bold uppercase text-fg-muted">Arti Sisi (E):</span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-5 h-0.5 bg-neutral-700 inline-block" />
+            <span className="w-5 h-0.5 bg-neutral-700 dark:bg-[#cbb29b] inline-block" />
             Wajib Semester Sama
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-5 h-0.5 border-t-2 border-dashed border-cool-indigo inline-block" />
+            <span className="w-5 h-0.5 border-t-2 border-dashed border-cool-indigo dark:border-sky-300 inline-block" />
             Pilihan RMK Sama
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -559,15 +563,15 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
             Dosen Sama (paruh W1–8 / W9–16 sama)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-5 h-0.5 border-t-2 border-dotted border-neutral-600 inline-block" />
+            <span className="w-5 h-0.5 border-t-2 border-dotted border-neutral-600 dark:border-[#b5977e] inline-block" />
             Ruang Sama
           </span>
         </div>
 
         {/* Slot Color Mapping Pills */}
         {colorCounts.length > 0 && (
-          <div className="pt-2 border-t-2 border-dashed border-neutral-200">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+          <div className="pt-2 border-t-2 border-dashed border-neutral-200 dark:border-white/15">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-fg-muted mb-1.5">
               Pemetaan Warna → Slot Waktu ({colorCounts.length} slot terpakai dari{' '}
               {balancedSlots.length} tersedia)
             </div>
@@ -576,7 +580,7 @@ export const MasterColoringPanel: React.FC<MasterColoringPanelProps> = ({ active
                 <span
                   key={colorIdx}
                   style={{ backgroundColor: getGraphColor(colorIdx) }}
-                  className="inline-flex items-center gap-1 border border-ink rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold"
+                  className="inline-flex items-center gap-1 border border-ink rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold text-ink"
                 >
                   <span>C{colorIdx + 1}:</span>
                   <span>{slotLabelsByColor[colorIdx] ?? `Slot ${colorIdx + 1}`}</span>
