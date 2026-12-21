@@ -43,18 +43,37 @@ describe('Graph Coloring, Cross-Program Constraints & Datasets', () => {
   const graph = buildMasterConflictGraph(courses);
   const slots = getBalancedColoringSlots(DEFAULT_TIME_SLOTS);
 
-  it('imports 78 Statistika MK, 32 Sains Data MK, 35 permanent lecturers, 2 adjuncts, and 5 labs', () => {
+  it('imports 78 Statistika MK, 60 Sains Data MK (Sem I–VIII), 35 permanent lecturers, 2 adjuncts, and 5 labs', () => {
     expect(new Set(courses.map((c) => c.id)).size).toBe(courses.length); // no duplicate section IDs
     expect(new Set(statCourses.map((c) => c.courseCode)).size).toBe(78);
-    expect(new Set(sdCourses.map((c) => c.courseCode)).size).toBe(32);
+    expect(new Set(sdCourses.map((c) => c.courseCode)).size).toBe(60);
+
+    // Sains Data now spans all 4 academic years & semesters 1–8
+    expect(new Set(sdCourses.map((c) => c.year))).toEqual(new Set([1, 2, 3, 4]));
+    expect(new Set(sdCourses.map((c) => c.semester))).toEqual(new Set([1, 2, 3, 4, 5, 6, 7, 8]));
 
     const agama = statCourses.filter((c) => c.category === 'Agama');
     expect(agama.length).toBe(6);
     expect(agama.every((a) => a.sks === 2)).toBe(true);
 
+    const sdAgama = sdCourses.filter((c) => c.category === 'Agama');
+    expect(sdAgama.length).toBe(6);
+    expect(sdAgama.every((a) => a.sks === 2)).toBe(true);
+
+    const sdPilihan = sdCourses.filter((c) => c.category === 'Pilihan');
+    expect(sdPilihan.length).toBe(11);
+
     const fp = statCourses.find((c) => c.courseCode === 'SS234862');
     expect(fp?.sks).toBe(6);
     expect(fp?.isThesis).toBe(true);
+
+    const sdTa = sdCourses.find((c) => c.courseCode === 'SD234801');
+    expect(sdTa?.sks).toBe(6);
+    expect(sdTa?.isThesis).toBe(true);
+
+    const sdKp = sdCourses.find((c) => c.courseCode === 'SD234702');
+    expect(sdKp?.sks).toBe(2);
+    expect(sdKp?.isThesis).toBe(true);
 
     expect(PERMANENT_LECTURERS.length).toBe(35);
     expect(ADJUNCT_LECTURERS.length).toBe(2);

@@ -8,7 +8,7 @@ export type SemesterParity = ActiveSemesterParity | 'ALL';
 export type SemesterHalf = 'W1_W8' | 'W9_W16' | 'FULL';
 export type CourseCategory = 'Wajib' | 'Wajib Universitas' | 'Pilihan' | 'Agama';
 export type DayOfWeek = 'Senin' | 'Selasa' | 'Rabu' | 'Kamis' | 'Jumat' | 'Sabtu';
-export type AppTab = 'calendar' | 'scheduler' | 'receipt';
+export type AppTab = 'calendar' | 'scheduler' | 'receipt' | 'guide';
 export type SchedulerMode = 'master' | 'student';
 
 export interface TermScheduleConfig {

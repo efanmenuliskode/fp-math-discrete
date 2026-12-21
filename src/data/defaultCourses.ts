@@ -1,5 +1,6 @@
 import kurikulumStatRaw from './kurikulum_s1_statistika_its_2023_2028.json';
 import kurikulumSdRaw from './kurikulum_s1_sains_data_its_2023_2028_parsial.json';
+import matkulDosenRevisiRaw from './matkul_dan_dosen_its_revisi.json';
 import {
   getEligibleLecturersForCourse,
   LAB_BY_RMK,
@@ -76,8 +77,84 @@ interface RawKurikulumSd {
   sebaran_per_semester: RawSemesterBlock[];
 }
 
+interface RawRevisedSdEntry {
+  nama_matkul: string;
+  dosen_pengajar: string[];
+  kode_mk?: string | null;
+  prodi?: string;
+  tahun_studi?: number;
+  semester?: number;
+  periode?: string;
+  jenis?: string;
+  sks?: number;
+}
+
+interface RawMatkulDosenRevisi {
+  's1-sada': Record<string, RawRevisedSdEntry[] | undefined>;
+}
+
 const kurikulumStat = kurikulumStatRaw as RawKurikulumStat;
 const kurikulumSd = kurikulumSdRaw as RawKurikulumSd;
+const matkulDosenRevisi = matkulDosenRevisiRaw as RawMatkulDosenRevisi;
+
+/**
+ * Fallback bobot SKS Kurikulum S1 Sains Data ITS 2023–2028 (total 144 SKS)
+ * untuk MK Semester VI–VIII, Agama, dan Pilihan karena `matkul_dan_dosen_its_revisi.json`
+ * belum menyertakan field `sks`. Sem I–V dibaca dari `kurikulum_s1_sains_data_its_2023_2028_parsial.json`.
+ */
+const SD_SKS_FROM_PARTIAL = new Map<string, number>();
+for (const block of kurikulumSd.sebaran_per_semester) {
+  for (const mk of block.mata_kuliah) {
+    if (mk.kode_mk) SD_SKS_FROM_PARTIAL.set(mk.kode_mk.toUpperCase(), mk.sks);
+  }
+}
+
+const SD_FALLBACK_SKS_BY_CODE: Record<string, number> = {
+  // Semester 6
+  SD234601: 4, // Proyek Sains Data
+  SD234602: 3, // Analitika Bisnis
+  UG234911: 2, // Pancasila
+  UG234912: 2, // Bahasa Indonesia
+  UG234914: 2, // Bahasa Inggris
+  UG234915: 2, // Teknopreneur
+  SD234611: 3, // Visualisasi Data Spasio-Temporal
+  SD234612: 3, // Manajemen Risiko Keuangan
+  SD234613: 3, // Pemasaran Digital
+  SD234614: 3, // Bisnis Digital
+  SD234615: 3, // Pengantar Komputasi Paralel
+  // Semester 7
+  SD234701: 2, // Metodologi Penelitian Ilmiah
+  SD234702: 2, // Kerja Praktik
+  UG234913: 2, // Kewarganegaraan
+  UG234916: 3, // Aplikasi Teknologi dan Transformasi Digital
+  UG234901: 2, // Agama Islam
+  UG234902: 2, // Agama Kristen
+  UG234903: 2, // Agama Katolik
+  UG234904: 2, // Agama Hindu
+  UG234905: 2, // Agama Buddha
+  UG234906: 2, // Agama Khonghucu
+  SD234711: 3, // Teknologi Cloud Computing
+  SD234712: 3, // Komputasi Bayesian
+  SD234713: 3, // Peramalan Spasiotemporal
+  SD234714: 3, // Teknologi Bioinformatika
+  SD234715: 3, // Topik Khusus
+  SD234716: 3, // Magang
+  // Semester 8
+  SD234801: 6, // Tugas Akhir
+};
+
+function resolveSdSks(entry: RawRevisedSdEntry): number {
+  if (typeof entry.sks === 'number' && entry.sks > 0) return entry.sks;
+  const code = entry.kode_mk?.trim().toUpperCase();
+  if (code) {
+    const partialSks = SD_SKS_FROM_PARTIAL.get(code);
+    if (partialSks !== undefined) return partialSks;
+    const fallbackSks = SD_FALLBACK_SKS_BY_CODE[code];
+    if (fallbackSks !== undefined) return fallbackSks;
+    if (code.startsWith('UG')) return 2;
+  }
+  return entry.jenis?.toLowerCase() === 'agama' ? 2 : 3;
+}
 
 export const DEFAULT_TIME_SLOTS: TimeSlot[] = [
   // Senin
@@ -182,6 +259,7 @@ const LAB_PRACTICUM_KEYWORDS = [
   'wrangling',
   'sains data',
   'aplikasi teknologi',
+  'cloud',
 ];
 
 function isLabPracticumCourse(name: string): boolean {
@@ -232,6 +310,7 @@ function inferLabForCourse(name: string, rmk?: string): LabInfo {
       'inovasi bisnis',
       'metaheuristik',
       'analitika bisnis',
+      'bisnis digital',
       'simulasi',
     ].some((kw) => lower.includes(kw))
   ) {
@@ -263,6 +342,8 @@ function inferLabForCourse(name: string, rmk?: string): LabInfo {
       'multivariat',
       'stokastik',
       'spasial',
+      'spasiotemporal',
+      'spasio-temporal',
       'biostatistika',
       'epidemiologi',
       'epidemologi',
@@ -516,10 +597,21 @@ function buildRawCourseSections(): CourseSection[] {
     sks: number,
     jenis: string
   ) => {
-    const category: CourseCategory = jenis === 'Wajib Universitas' ? 'Wajib Universitas' : 'Wajib';
-    const isThesis = kodeMk === 'SS234862' || kodeMk === 'SS234758';
+    const category: CourseCategory =
+      jenis === 'Wajib Universitas' || (kodeMk.startsWith('UG') && jenis.toLowerCase() !== 'agama')
+        ? 'Wajib Universitas'
+        : 'Wajib';
+    const isFinalProject = kodeMk === 'SS234862' || kodeMk === 'SD234801';
+    const isKerjaPraktik = kodeMk === 'SS234758' || kodeMk === 'SD234702';
+    const isThesis = isFinalProject || isKerjaPraktik;
     const hasParallel =
-      !isThesis && (semester <= 5 || category === 'Wajib Universitas' || kodeMk === 'SS234742');
+      !isThesis &&
+      (semester <= 5 ||
+        category === 'Wajib Universitas' ||
+        kodeMk === 'SS234742' ||
+        kodeMk === 'SD234601' ||
+        kodeMk === 'SD234602' ||
+        kodeMk === 'SD234701');
     const isSharedTpb = program === 'SAINS_DATA' && !kodeMk.startsWith('SD');
     const idPrefix = isSharedTpb ? `${kodeMk}-SD` : kodeMk;
 
@@ -579,7 +671,11 @@ function buildRawCourseSections(): CourseSection[] {
       });
     } else {
       const lecFields = isThesis
-        ? makeLecturerFields('Tim Pembimbing Statistika ITS')
+        ? makeLecturerFields(
+            program === 'SAINS_DATA'
+              ? 'Tim Pembimbing Sains Data ITS'
+              : 'Tim Pembimbing Statistika ITS'
+          )
         : external
           ? makeLecturerFields(external.lecturer)
           : assignSinglePair(eligibleLecturers, semester, namaMk);
@@ -597,20 +693,24 @@ function buildRawCourseSections(): CourseSection[] {
         isThesis,
         classLabel: isThesis ? 'Bimbingan' : 'Kelas Tunggal',
         ...lecFields,
-        room: kodeMk === 'SS234862' ? 'Ruang Sidang' : 'R-Bimbingan',
+        room: isFinalProject ? 'Ruang Sidang' : 'R-Bimbingan',
         slotId: 'SEN-1',
-        notes:
-          kodeMk === 'SS234862'
-            ? 'Mata kuliah Final Project / Skripsi wajib Semester VIII (6 SKS).'
-            : kodeMk === 'SS234758'
-              ? 'Kerja Praktik (bimbingan dosen & instansi).'
-              : undefined,
+        notes: isFinalProject
+          ? 'Mata kuliah Final Project / Tugas Akhir wajib Semester VIII (6 SKS).'
+          : isKerjaPraktik
+            ? 'Kerja Praktik (bimbingan dosen & instansi).'
+            : undefined,
       });
     }
   };
 
-  // Interleave Semester 1-5 across Statistika & Sains Data so real lecturers naturally
+  // Interleave Semester 1-8 across Statistika & Sains Data so real lecturers naturally
   // share balanced cross-program teaching loads (all verified 0-conflict by DSATUR).
+  const sdRevisi = matkulDosenRevisi['s1-sada'] ?? {};
+  const sdAgamaEntries: Array<{ entry: RawRevisedSdEntry; kodeMk: string; semester: SemesterNumber; year: AcademicYear }> = [];
+  const sdPilihanEntries: Array<{ entry: RawRevisedSdEntry; kodeMk: string; semester: SemesterNumber; year: AcademicYear }> = [];
+  const seenSdCodes = new Set<string>();
+
   const maxSem = 8;
   for (let s = 1; s <= maxSem; s++) {
     const statBlock = kurikulumStat.sebaran_per_semester.find((b) => b.semester === s);
@@ -629,18 +729,37 @@ function buildRawCourseSections(): CourseSection[] {
       }
     }
 
-    const sdBlock = kurikulumSd.sebaran_per_semester.find((b) => b.semester === s);
-    if (sdBlock) {
-      for (const mk of sdBlock.mata_kuliah) {
-        if (!mk.kode_mk) continue;
+    const sdEntries = sdRevisi[`semester_${s}`];
+    if (Array.isArray(sdEntries)) {
+      for (const mk of sdEntries) {
+        const kodeMk = mk.kode_mk?.trim().toUpperCase();
+        if (!kodeMk || seenSdCodes.has(kodeMk)) continue;
+        seenSdCodes.add(kodeMk);
+
+        const sem = (mk.semester ?? s) as SemesterNumber;
+        const year = (mk.tahun_studi ?? getYearFromSemester(sem)) as AcademicYear;
+        const jenisLower = (mk.jenis ?? 'wajib').trim().toLowerCase();
+
+        if (jenisLower === 'agama') {
+          sdAgamaEntries.push({ entry: mk, kodeMk, semester: sem, year });
+          continue;
+        }
+        if (jenisLower === 'pilihan') {
+          sdPilihanEntries.push({ entry: mk, kodeMk, semester: sem, year });
+          continue;
+        }
+        if (jenisLower === 'pengayaan') {
+          continue;
+        }
+
         addMandatoryCourse(
           'SAINS_DATA',
-          sdBlock.semester as SemesterNumber,
-          sdBlock.tahun_mahasiswa as AcademicYear,
-          mk.kode_mk,
-          mk.nama_mk,
-          mk.sks,
-          mk.jenis
+          sem,
+          year,
+          kodeMk,
+          mk.nama_matkul,
+          resolveSdSks(mk),
+          kodeMk.startsWith('UG') ? 'Wajib Universitas' : 'Wajib'
         );
       }
     }
@@ -664,6 +783,26 @@ function buildRawCourseSections(): CourseSection[] {
       room: `TW-20${idx + 1}`,
       slotId: 'SEN-1',
       notes: `Menggunakan 2 SKS sesuai tabel Semester VII (catatan asli tabel daftar MK Agama ITS: ${ag.sks_di_tabel_agama} SKS).`,
+    });
+  });
+
+  // 2b. 6 Agama courses for S1 Sains Data (Semester VII, 2 SKS, pilih salah satu)
+  sdAgamaEntries.forEach(({ entry, kodeMk, semester, year }, idx) => {
+    sections.push({
+      id: `${kodeMk}-SD-T`,
+      program: 'SAINS_DATA',
+      courseCode: kodeMk,
+      name: entry.nama_matkul,
+      sks: resolveSdSks(entry),
+      year,
+      semester,
+      category: 'Agama',
+      lab: 'MK Wajib Universitas ITS',
+      classLabel: 'Kelas Tunggal',
+      ...makeLecturerFields(`Tim Dosen ${entry.nama_matkul}`),
+      room: `TW-20${idx + 1}`,
+      slotId: 'SEN-1',
+      notes: 'Mata kuliah Agama wajib universitas Semester VII (2 SKS, pilih salah satu).',
     });
   });
 
@@ -696,11 +835,40 @@ function buildRawCourseSections(): CourseSection[] {
     });
   }
 
+  // 3b. 11 Elective courses for S1 Sains Data (Semester VI & VII)
+  for (const { entry, kodeMk, semester, year } of sdPilihanEntries) {
+    const lab = inferLabForCourse(entry.nama_matkul);
+    const eligible = getEligibleLecturersForCourse('SAINS_DATA', entry.nama_matkul);
+    const lecFields = assignSinglePair(eligible, semester, entry.nama_matkul);
+    const room = pickRoom(lab, isLabPracticumCourse(entry.nama_matkul), false, semester);
+
+    sections.push({
+      id: `${kodeMk}-T`,
+      program: 'SAINS_DATA',
+      courseCode: kodeMk,
+      name: entry.nama_matkul,
+      sks: resolveSdSks(entry),
+      year,
+      semester,
+      category: 'Pilihan',
+      rmk: lab.rmkName,
+      lab: lab.namaLab,
+      classLabel: 'Kelas Tunggal',
+      ...lecFields,
+      room,
+      slotId: 'SEN-1',
+      notes:
+        eligible.length === 0
+          ? 'Daftar dosen pengampu belum tercantum pada data departemen; dapat diatur di Kelola Matkul.'
+          : undefined,
+    });
+  }
+
   return sections;
 }
 
 /**
- * Generates ALL courses for both S1 Statistika (78 MK) and S1 Sains Data (32 MK, Sem I–V)
+ * Generates ALL courses for both S1 Statistika (78 MK) and S1 Sains Data (60 MK, Sem I–VIII)
  * and runs joint cross-program DSATUR coloring so no lecturer or room clashes across programs.
  */
 export function createDefaultCourses(slots: TimeSlot[] = DEFAULT_TIME_SLOTS): CourseSection[] {
@@ -1087,8 +1255,8 @@ export const DEFAULT_RECEIPT_SETTINGS: ReceiptSettings = {
   autoRotateQuote: true,
 };
 
-export const STORAGE_KEY = 'grafkuliah_state_v3';
-export const STATE_VERSION = 3;
+export const STORAGE_KEY = 'grafkuliah_state_v4';
+export const STATE_VERSION = 4;
 
 export function createInitialScheduleState(): ScheduleState {
   const timeSlots = DEFAULT_TIME_SLOTS;

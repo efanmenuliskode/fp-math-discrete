@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Download,
   AlertTriangle,
+  HelpCircle,
   Info,
   Menu,
   Moon,
@@ -72,6 +73,12 @@ const NAV_ITEMS: Array<{ id: AppTab; label: string; sub: string; icon: React.Rea
     label: 'Checkout Receipt',
     sub: 'Struk jadwal & PNG HD',
     icon: <Receipt className="w-5 h-5" strokeWidth={2.3} />,
+  },
+  {
+    id: 'guide',
+    label: 'Panduan',
+    sub: 'Cara pakai & langkah',
+    icon: <HelpCircle className="w-5 h-5" strokeWidth={2.3} />,
   },
 ];
 
@@ -154,11 +161,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   const sidebarContent = (
     <div className="flex flex-col h-full overflow-y-auto bg-sunset-pop border-2 border-ink rounded-[26px] shadow-brutal-lg p-4 text-ink">
       {/* Brand Badge — inspired by reference 2 */}
-      <div className="mb-3.5">
+      <div className="mb-3">
         <button
           type="button"
           onClick={onOpenProgramChooser}
-          className="w-full text-left bg-white border-2 border-ink rounded-2xl shadow-brutal px-4 py-3 -rotate-1 hover:rotate-0 transition-transform cursor-pointer"
+          className="w-full text-left bg-white border-2 border-ink rounded-2xl shadow-brutal px-4 py-2.5 -rotate-1 hover:rotate-0 transition-transform cursor-pointer"
           title="Klik untuk membuka dialog pilih program studi"
         >
           <div className="flex items-center justify-between gap-2">
@@ -174,7 +181,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       {/* Quick Program Switcher */}
-      <div className="mb-4 bg-white/95 border-2 border-ink rounded-2xl p-1 shadow-brutal-sm grid grid-cols-2 gap-1">
+      <div className="mb-3 bg-white/95 border-2 border-ink rounded-2xl p-1 shadow-brutal-sm grid grid-cols-2 gap-1">
         {(['STATISTIKA', 'SAINS_DATA'] as StudyProgram[]).map((prog) => {
           const active = activeProgram === prog;
           return (
@@ -196,7 +203,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       {/* Main Navigation */}
-      <nav className="flex flex-col gap-2" aria-label="Navigasi utama">
+      <nav className="flex flex-col gap-1.5" aria-label="Navigasi utama">
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -207,7 +214,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   onSelectTab(item.id);
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border-2 border-ink text-left transition-all duration-100 cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl border-2 border-ink text-left transition-all duration-100 cursor-pointer ${
                   isActive
                     ? 'bg-ink text-white shadow-brutal-sm translate-x-[1px] translate-y-[1px]'
                     : 'bg-white text-ink shadow-brutal-md hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal'
@@ -272,7 +279,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </nav>
 
       {/* Live Local Stats Pill */}
-      <div className="mt-3.5 bg-white/95 border-2 border-ink rounded-2xl px-3 py-2 shadow-brutal-sm space-y-1.5 text-ink">
+      <div className="mt-2.5 bg-white/95 border-2 border-ink rounded-2xl px-3 py-2 shadow-brutal-sm space-y-1.5 text-ink">
         <div className="flex items-center justify-between font-mono text-[9.5px] font-bold uppercase tracking-wider text-neutral-600">
           <span>{PROGRAM_META[activeProgram].shortName}</span>
           <span>Dept: {state.courses.length} sesi</span>
@@ -308,7 +315,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Theme Mode Switcher (Light / Dark Ref 2 Palette) */}
       <div
-        className="mt-3 bg-white/95 border-2 border-ink rounded-2xl p-1 shadow-brutal-sm grid grid-cols-2 gap-1"
+        className="mt-2.5 bg-white/95 border-2 border-ink rounded-2xl p-1 shadow-brutal-sm grid grid-cols-2 gap-1"
         role="group"
         aria-label="Pilih tema warna"
       >
@@ -337,7 +344,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       {/* Bottom Utility Actions */}
-      <div className="mt-auto pt-4 flex flex-col gap-2">
+      <div className="mt-auto pt-3 flex flex-col gap-1.5">
         <button
           type="button"
           onClick={() => {

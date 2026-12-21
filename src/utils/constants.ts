@@ -58,9 +58,9 @@ export const PROGRAM_META: Record<
     accentHex: '#ff891f',
     softHex: '#d6ead9',
     softBgClass: 'bg-sage-mist',
-    isPartial: true,
-    coverageLabel: 'Sem I–V • Parsial (32 MK)',
-    description: 'Kurikulum 2023–2028 parsial (Semester I–V). Semester VI–VIII & Pilihan dapat ditambah lewat Kelola Matkul.',
+    isPartial: false,
+    coverageLabel: 'Sem I–VIII • Lengkap (Pilihan, Agama & TA)',
+    description: 'Kurikulum 2023–2028 lengkap: MK Wajib, MKWU, MK Pilihan, MK Agama, Kerja Praktik, dan Tugas Akhir.',
   },
 };
 

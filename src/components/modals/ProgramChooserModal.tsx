@@ -135,7 +135,15 @@ export const ProgramChooserModal: React.FC<ProgramChooserModalProps> = ({
                 <div className="w-11 h-11 rounded-xl bg-sunset-pop text-ink border-2 border-ink shadow-brutal-sm flex items-center justify-center">
                   <Cpu className="w-6 h-6" strokeWidth={2.4} />
                 </div>
-                <span className="brutal-badge bg-spring-field text-accent-fg text-[10px]">Parsial • Sem I–V</span>
+                <span
+                  className={`brutal-badge text-[10px] ${
+                    PROGRAM_META.SAINS_DATA.isPartial
+                      ? 'bg-spring-field text-accent-fg'
+                      : 'bg-white text-ink'
+                  }`}
+                >
+                  {PROGRAM_META.SAINS_DATA.isPartial ? 'Parsial • Sem I–V' : 'Lengkap • Sem I–VIII'}
+                </span>
               </div>
               <h3 className="font-sans font-black text-xl mt-3.5 leading-tight">
                 {PROGRAM_META.SAINS_DATA.name}

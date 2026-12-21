@@ -1,5 +1,5 @@
 import listDosenRaw from './list_dosen.json';
-import matkulDosenRaw from './matkul_dan_dosen_statistika_its.json';
+import matkulDosenRaw from './matkul_dan_dosen_its_revisi.json';
 import type { StudyProgram } from '../types/schedule';
 
 export interface LecturerInfo {
@@ -45,6 +45,13 @@ interface RawListDosen {
 interface RawMatkulDosenEntry {
   nama_matkul: string;
   dosen_pengajar: string[];
+  kode_mk?: string | null;
+  prodi?: string;
+  tahun_studi?: number;
+  semester?: number;
+  periode?: string;
+  jenis?: string;
+  sks?: number;
 }
 
 interface RawUndergradMatkulDosen {
@@ -136,7 +143,7 @@ export const LECTURER_BY_NAME = new Map<string, LecturerInfo>(
 export const LAB_ROOM_NAMES: string[] = LABORATORIUM_LIST.map((l) => l.roomName);
 
 /**
- * Alias variasi penulisan nama/gelar dosen dari `matkul_dan_dosen_statistika_its.json`
+ * Alias variasi penulisan nama/gelar dosen dari `matkul_dan_dosen_its_revisi.json`
  * ke nama kanonik di `list_dosen.json` agar graf konflik & direktori tidak menduplikasi dosen yang sama.
  */
 const LECTURER_NAME_ALIASES: Record<string, string> = {
@@ -244,7 +251,7 @@ const COURSE_LECTURER_INDEX = buildCourseLecturerIndex();
 
 /**
  * Mengembalikan daftar dosen pengampu resmi (kanonik, tanpa duplikat) dari
- * `matkul_dan_dosen_statistika_its.json` untuk prodi & nama mata kuliah tertentu.
+ * `matkul_dan_dosen_its_revisi.json` untuk prodi & nama mata kuliah tertentu.
  */
 export function getEligibleLecturersForCourse(program: StudyProgram, courseName: string): string[] {
   const key = normalizeCourseKey(courseName);

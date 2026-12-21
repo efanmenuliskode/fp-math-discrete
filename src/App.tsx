@@ -5,6 +5,7 @@ import { ProgramChooserModal } from './components/modals/ProgramChooserModal';
 import { CheckoutReceiptPage } from './pages/CheckoutReceiptPage';
 import { GraphSchedulerPage } from './pages/GraphSchedulerPage';
 import { MasterCalendarPage } from './pages/MasterCalendarPage';
+import { UserGuidePage } from './pages/UserGuidePage';
 import { ScheduleProvider, useScheduleStore } from './store/useScheduleStore';
 import type { AppTab, SchedulerMode, StudyProgram } from './types/schedule';
 import { PROGRAM_META } from './utils/constants';
@@ -165,6 +166,8 @@ const GrafKuliahApp: React.FC = () => {
           }}
         />
       )}
+
+      {activeTab === 'guide' && <UserGuidePage />}
 
       <CourseManagerModal
         open={courseManagerOpen}
